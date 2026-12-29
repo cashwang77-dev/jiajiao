@@ -1,6 +1,6 @@
 /* 啟動、存檔、標題 */
 let G;
-const fresh=()=>({ph:0,s:{mo:60,bo:50,ma:50,yi:50,sa:100},ev:[],fe:0,ap:5,seen:[],d:{},judge:{},win:0,bonus:0,crack:0});
+const fresh=()=>({ph:0,s:{mo:60,bo:50,ma:50,yi:50,sa:100},ev:[],fe:0,ap:5,seen:[],d:{},judge:{},win:0,bonus:0,crack:0,fv:[],fh:0,tr:{},hp:{},bl:'',dirt:0});
 const SAVE={put(){try{localStorage.jj1=JSON.stringify(G);}catch(e){}},get(){try{return JSON.parse(localStorage.jj1||'null');}catch(e){return null;}},del(){try{localStorage.removeItem('jj1');}catch(e){}}};
 const KOFI='https://ko-fi.com/cash703856';
 function poster(){ // 標題圖：掛著金句的牆前，全員搶一支雞毛
@@ -23,10 +23,10 @@ function poster(){ // 標題圖：掛著金句的牆前，全員搶一支雞毛
 }
 function title(){
   const t=$('#title'),sv=SAVE.get();t.hidden=false;UI.hud(false);UI.goal('');
-  t.innerHTML=`<div id="plq">教養，是讓別人舒服。</div><div id="tt"><div><h1>家教</h1><p>這間公司靠賣教養賺錢。老闆一家，是全公司最沒教養的人。</p></div><div class="row">${sv&&sv.ph?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">第一章：咖啡有點酸。約 10～15 分鐘，進度自動儲存。方向鍵或 WASD 移動，E 或空白鍵說話；手機用搖桿。人物與公司純屬虛構。</p></div>`;
+  t.innerHTML=`<div id="plq">教養，是讓別人舒服。</div><div id="tt"><div><h1>家教</h1><p>這間公司靠賣教養賺錢。老闆一家，是全公司最沒教養的人。</p></div><div class="row">${sv&&sv.ph?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">第一章：咖啡有點酸。約 15 分鐘，進度自動儲存。點人物或上方的名字，就會自動走過去說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
   const [c,draw]=poster();t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
   const start=g=>{removeEventListener('resize',rs);SND.init();G=g;t.hidden=true;run();};
-  $('#go').onclick=()=>start(fresh());if($('#go2'))$('#go2').onclick=()=>start(sv);
+  $('#go').onclick=()=>start(fresh());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
 }
 async function run(){UI.hud(true);const st=e=>window.GSTAT&&GSTAT(e);st('start');while(G.ph<PH.length){if(G.ph>=6)st('first');if(G.ph===PH.length-1)st('clear');SAVE.put();await PH[G.ph]();await crackCheck();G.ph++;}SAVE.del();title();}
 OFF.boot();title();

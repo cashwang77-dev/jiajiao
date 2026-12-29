@@ -25,7 +25,7 @@ const FURN=[ // 物件, 中心x(格), 底y(格)
 const EXTRA=[[2.3,19],[7.5,19],[14.6,19],[32,18.9],[42,17.4],[2.4,29],[5.6,31],[8.8,29],[26,29],[28.5,31],[33,31.2],[36.2,29],[36.6,31.2],[41.6,31.2],[11.3,19]];
 
 const OFF=(()=>{
-  let sc,pl,grid,solids=[],A={},marks={},free=false,ready,readyP=new Promise(r=>ready=r),keys,joy={x:0,y:0},near=null,machine,vin,emos=[],signs=[],dlgH=0,focusT=null;
+  let sc,pl,grid,solids=[],A={},marks={},free=false,ready,readyP=new Promise(r=>ready=r),keys,joy={x:0,y:0},near=null,machine,vin,emos=[],signs=[],dlgH=0,focusT=null,route=null;
   const ov=()=>document.getElementById('ov');
   const px=v=>v*T;
   class S extends Phaser.Scene{
@@ -47,6 +47,11 @@ const OFF=(()=>{
       this.cameras.main.setBackgroundColor('#1c1420').setBounds(0,-50,MW*T,MH*T+170).setRoundPixels(true);
       zoom();this.scale.on('resize',zoom);
       ROOMS.forEach(r=>{const e=document.createElement('b');e.className='sign';e.textContent=r[0];ov().append(e);signs.push([e,(r[5][0]+r[5].length/2)*T,r[6][0]===8?(r[6][1]+1)*T-6:r[6][0]*T+4]);});
+      // 點人：走過去說話；點地板：走過去
+      this.input.on('pointerdown',p=>{if(!free||!pl)return;const x=p.worldX,y=p.worldY;let id=null,bd=18;
+        for(const k in A){if(k==='you'||!A[k].s.visible)continue;const d=Math.hypot(A[k].s.x-x,A[k].s.y-12-y);if(d<bd){bd=d;id=k;}}
+        if(!id&&Math.hypot(px(22)-x,px(15.6)-y)<16)id='machine';
+        if(id)api.goto(id);else plan(x,y,14,null);});
       ready();
     }
     update(t,dt){
@@ -54,7 +59,9 @@ const OFF=(()=>{
       if(pl&&free){
         let x=(keys.D.isDown||keys.RIGHT.isDown)-(keys.A.isDown||keys.LEFT.isDown)+joy.x,y=(keys.S.isDown||keys.DOWN.isDown)-(keys.W.isDown||keys.UP.isDown)+joy.y;
         const m=Math.hypot(x,y);
-        if(m>.2){x/=Math.max(1,m);y/=Math.max(1,m);const v=.105*dt;
+        if(m>.2)route=null;
+        if(route)step(dt);
+        else if(m>.2){x/=Math.max(1,m);y/=Math.max(1,m);const v=.105*dt;
           if(!hit(pl.s.x+x*v,pl.s.y))pl.s.x+=x*v; if(!hit(pl.s.x,pl.s.y+y*v))pl.s.y+=y*v;
           pl.dir=Math.abs(x)>Math.abs(y)?(x>0?'r':'l'):(y>0?'d':'u');pl.mv=true;}
         else pl.mv=false;
@@ -67,6 +74,27 @@ const OFF=(()=>{
       overlay(t);
     }
   }
+  // 自動走路：8px 格點的廣度優先搜尋
+  function open(x,y,skip){
+    for(const [dx,dy] of [[-5,-1],[5,-1],[-5,-5],[5,-5]]){const gx=Math.floor((x+dx)/T),gy=Math.floor((y+dy)/T);if(!grid[gy]||!grid[gy][gx])return false;}
+    for(const s of solids)if(s.im.visible&&x+5>s.x&&x-5<s.x+s.w&&y>s.y&&y-5<s.y+s.h)return false;
+    for(const id in A){if(id==='you'||id===skip||id.startsWith('ex')||!A[id].s.visible)continue;const s=A[id].s;if(Math.abs(s.x-x)+Math.abs(s.y-y)*1.4<10)return false;}
+    return true;}
+  function plan(tx,ty,rad,id){
+    const W=MW*2,H=MH*2,from=new Int32Array(W*H).fill(-1),q=[];let sx=Math.round(pl.s.x/8),sy=Math.round(pl.s.y/8),best=null;
+    for(let r=0;r<4&&!best;r++){let bd=1e9;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const x=sx+i,y=sy+j,d=Math.hypot(x*8-pl.s.x,y*8-pl.s.y);if(d<bd&&open(x*8,y*8)){bd=d;best=[x,y];}}}
+    if(!best)return false;
+    const s=best[1]*W+best[0];from[s]=s;q.push(s);
+    for(let h=0;h<q.length;h++){const n=q[h],x=n%W,y=n/W|0;
+      if(Math.hypot(x*8-tx,y*8-ty)<=rad){const ps=[];let k=n;for(;;){ps.unshift([k%W*8,(k/W|0)*8]);if(from[k]===k)break;k=from[k];}route={ps,id};return true;}
+      for(const [i,j] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+i,b=y+j,k=b*W+a;if(a<1||b<1||a>=W||b>=H||from[k]>=0||!open(a*8,b*8))continue;from[k]=n;q.push(k);}}
+    return false;}
+  function step(dt){let v=.17*dt*(UI.fast()?4:1);
+    while(v>0&&route.ps.length){const [x,y]=route.ps[0],dx=x-pl.s.x,dy=y-pl.s.y,d=Math.hypot(dx,dy);
+      if(d>.5)pl.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u');
+      if(d<=v){pl.s.setPosition(x,y);route.ps.shift();v-=d;}else{pl.s.x+=dx/d*v;pl.s.y+=dy/d*v;v=0;}}
+    pl.mv=true;
+    if(!route.ps.length){const id=route.id;route=null;pl.mv=false;if(id){const a=id==='machine'?{x:px(22),y:px(15)}:A[id].s,dx=a.x-pl.s.x,dy=a.y-pl.s.y;pl.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u');if(UI.onAct)UI.onAct(id);}}}
   function frame(a,t){const r={d:0,l:1,r:2,u:3}[a.dir];const f=a.mv?[1,0,2,0][Math.floor(t/110)%4]:0;a.s.setFrame(r*3+f);}
   function actor(id,x,y,dir='d'){
     let a=A[id];
@@ -131,7 +159,9 @@ const OFF=(()=>{
     cast(o){for(const id in A)if(!id.startsWith('ex')&&!(id in o))A[id].s.setVisible(false);for(const id in o)actor(id,...o[id]);},
     add(id,...p){actor(id,...p);},hide(id){if(A[id])A[id].s.setVisible(false);},
     look,follow,zoomOf:()=>Z,
-    free(v){free=v;if(pl)pl.mv=false;if(v)follow();},isFree:()=>free,
+    going:()=>!!route,
+    goto(id){if(!free)return false;const a=id==='machine'?{x:px(22.5),y:px(16.9)}:A[id]&&A[id].s;return !!a&&plan(a.x,a.y,20,id);},
+    free(v){free=v;route=null;if(pl)pl.mv=false;if(v)follow();},isFree:()=>free,
     near:()=>near,
     face(id,d){if(A[id])A[id].dir=d;},
     walk(id,x,y,sp=70){const a=A[id];if(!a)return Promise.resolve();const d=Math.hypot(px(x)-a.s.x,px(y)-a.s.y);a.dir=Math.abs(px(x)-a.s.x)>Math.abs(px(y)-a.s.y)?(px(x)>a.s.x?'r':'l'):(px(y)>a.s.y?'d':'u');a.mv=true;

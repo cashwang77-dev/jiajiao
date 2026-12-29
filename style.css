@@ -115,3 +115,21 @@ button.ev:hover,button.ev:focus-visible{background:var(--yel)}.ev b{display:bloc
 .pay b{white-space:nowrap}
 .pay .net{border:0;font-size:20px;font-weight:700;color:#c9251f}
 .pay small{display:block}
+
+/* 點名字自動走路、線索與提示 */
+#goal .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+#goal .go button{min-height:40px;padding:4px 12px;font-size:15px;font-weight:700;background:#ffc93c;color:var(--ink);border:2px solid var(--ink);cursor:pointer}
+#goal .go .done{background:var(--red);color:#fff}
+.ev.hint{outline:4px solid #ffc93c;outline-offset:2px}
+/* 小遊戲 */
+.tm{position:relative;height:44px;margin:14px 0;background:#fff;border:3px solid var(--ink)}
+.tm i{position:absolute;top:0;bottom:0;background:#46c7a2}.tm u{position:absolute;top:-6px;bottom:-6px;width:6px;margin-left:-3px;background:var(--red)}
+.eye{padding:6px 10px;font-weight:900}.eye[data-p="0"]{background:#46c7a2;color:var(--ink)}.eye[data-p="1"]{background:#ffc93c;color:var(--ink)}.eye[data-p="2"]{background:var(--red);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px}.words .ev{width:auto;font-size:19px}
+.combo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.combo>div{display:grid;gap:8px;align-content:start}.combo .ev{width:100%;min-height:52px;padding:8px}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+#next.first{animation:none;font-size:15px;font-weight:700}
+.lau .row button{flex:1}
+@media(max-height:520px){.lau:not(:has(img))>*{grid-column:1/-1}.tm{margin:6px 0}.combo{margin:6px 0;gap:6px}.combo>div{gap:6px}.combo .ev{min-height:42px;padding:5px 8px}.combo~.row{margin-top:6px}.pn:has(.combo) .quote{margin:4px 0;padding:4px 12px;font-size:19px}}
+details{margin-bottom:14px}
+@media(max-width:640px){#floats{top:215px}}

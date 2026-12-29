@@ -38,7 +38,7 @@ const UI=(()=>{
       opts.innerHTML='';dlg.hidden=false;$('#next').hidden=true;dlg.classList.toggle('nar',!id);
       if(id){const c=CAST[id];$('#who').innerHTML=`${esc(c.name)}<small>${esc(c.role)}</small>`;const im=$('#face');im.src=ART.face(id,f);im.alt=c.name;im.style.setProperty('--bg',FACEBG[id]||'#cfd3de');im.classList.remove('sh');if(f==='a'||f==='o'){void im.offsetWidth;im.classList.add('sh');}
         OFF.talk(id);if(f==='o')OFF.emote(id,'！');if(f==='a')OFF.emote(id,'＃');if(f==='d')OFF.emote(id,'……');}
-      await type(id,t);$('#next').hidden=false;
+      await type(id,t);const nx=$('#next'),f1=G.ph===0&&!G.tip;nx.classList.toggle('first',f1);nx.textContent=f1?'點一下繼續 ▼':'▼';G.tip=1;nx.hidden=false;
       await(fast?wait(60):new Promise(r=>adv=r));
     },
     async ask(q,list,id=null,f='n'){ // list: [文字, 小字]，回傳索引
@@ -52,18 +52,48 @@ const UI=(()=>{
     stats(ch={}){$('#stats').innerHTML=STATS.map(([k,n,c])=>`<div class="st${ch[k]<0?' hit':''}" style="--c:${c}">${n}<b>${G.s[k]}</b><i><u style="width:${G.s[k]}%"></u></i></div>`).join('');$('#bn').textContent=G.ev.length;},
     float(t,c=''){const b=document.createElement('b');b.className=c;b.textContent=t;$('#floats').append(b);setTimeout(()=>b.remove(),c==='got'?3000:2100);},
     clock(t){$('#clock').textContent=t;$('#clock').hidden=!t;},
-    goal(t){$('#goal').hidden=!t;$('#goal').textContent=t||'';},
+    goal(t,ids=[],done=''){const g=$('#goal');g.hidden=!t;g.textContent=t||'';if(!ids.length)return;
+      const w=document.createElement('div');w.className='go';const add=(n,c,f)=>{const b=document.createElement('button');b.textContent=n;b.className=c;b.onclick=()=>{b.blur();if(OFF.isFree()&&panel.hidden){SND.tick();f();}};w.append(b);};
+      ids.forEach(id=>add((ids.length===1?'走過去找':'')+(id==='machine'?'咖啡機':CAST[id].name),'',()=>OFF.goto(id)));if(done)add(done,'done',()=>api.onAct&&api.onAct('done'));g.append(w);},
     near(id){const a=$('#act'),show=!!id&&OFF.isFree()&&dlg.hidden&&panel.hidden;a.hidden=!show;if(show){const t=(id==='machine'?'查看':'和'+(CAST[id].name)+'說話')+(touch?'':'（E）');if(a.textContent!==t)a.textContent=t;}st.hidden=!(touch&&OFF.isFree()&&panel.hidden);},
     open(html,cls=''){panel.innerHTML=`<div class="pn ${cls}">${html}</div>`;panel.hidden=false;panel.scrollTop=0;return panel.firstChild;},
     shut(){panel.hidden=true;panel.innerHTML='';},
     evs(btn){return G.ev.map(k=>{const e=EV[k];return btn?`<button class="ev" data-e="${k}"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></button>`:`<div class="ev"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`;}).join('');},
     book(){const was=OFF.isFree();if(was)OFF.free(false);const p=api.open(`<h2>雞毛收藏冊</h2><p>${G.ev.length?'開會時，這些會派上用場。':'還是空的。去各單位走走，大家都很想聊。'}</p><div class="cards one">${api.evs(false)}</div><div class="row"><button class="big b2" id="x">闔上</button></div>`);p.querySelector('#x').onclick=()=>{api.shut();if(was)OFF.free(true);};},
-    pick(who,line,face){return new Promise(r=>{const p=api.open(`<div class="quote"><img src="${ART.face(who,face||'s')}" alt=""><span>${esc(line)}</span></div><h2>拿出哪一樣？</h2><p>拿對了，當場拆穿；拿錯了，扣理智。</p><div class="cards">${api.evs(true)}<button class="ev none" data-e=""><b>什麼都不拿</b><span>低頭，假裝在做會議紀錄</span></button></div>`);
-      p.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{SND.tick();api.shut();r(b.dataset.e);});});},
+    pick(who,line,face,need,hint){return new Promise(r=>{const p=api.open(`<div class="quote"><img src="${ART.face(who,face||'s')}" alt=""><span>${esc(line)}</span></div><h2>拿出哪一樣？</h2><p>你要${need}。${hint?'<b>有人偷偷幫你，發亮的那張才對。</b>':'拿對了當場拆穿，拿錯了扣理智。'}</p><div class="cards">${api.evs(true)}<button class="ev none" data-e=""><b>什麼都不拿</b><span>低頭，假裝在做會議紀錄</span></button></div>`);
+      p.querySelectorAll('[data-e]').forEach(b=>{if(hint&&hint.includes(b.dataset.e))b.classList.add('hint');b.onclick=()=>{SND.tick();api.shut();r(b.dataset.e);};});});},
     async fade(on,t=''){const f=$('#fade');if(t)f.innerHTML=t;else if(on)f.innerHTML='';f.classList.toggle('on',on);await wait(on&&t?1500:330);},
+    /* 小遊戲共用：每個都回傳成功與否 */
+    // 抓準時機：指針進綠區就按，中三次過關，失誤三次失敗
+    timing(h,tip,label){return new Promise(r=>{const p=api.open(`<h2>${h}</h2><p>${tip}</p><div class="tm"><i></i><u></u></div><p class="ln"></p><button class="big hold">${label}</button>`,'lau');
+      const z=p.querySelector('.tm i'),u=p.querySelector('.tm u'),ln=p.querySelector('.ln');let ok=0,no=0,zx=40,x=0,run=true;const t0=performance.now(),W=20;
+      const put=()=>{zx=8+Math.random()*(84-W);z.style.left=zx+'%';z.style.width=W+'%';ln.textContent=`成功 ${ok}／3　失誤 ${no}／3`;};put();
+      const tick=n=>{if(!run)return;const c=((n-t0)/1000*(.55+ok*.12))%2;x=(c<1?c:2-c)*100;u.style.left=x+'%';requestAnimationFrame(tick);};requestAnimationFrame(tick);
+      const hit=e=>{if(e.type==='keydown'&&(e.key!==' '||e.repeat))return;e.preventDefault();if(x>=zx&&x<=zx+W){ok++;SND.ok();}else{no++;SND.bad();}put();if(ok>2||no>2){run=false;removeEventListener('keydown',hit);api.shut();r(ok>2);}};
+      p.querySelector('.hold').addEventListener('pointerdown',hit);addEventListener('keydown',hit);});},
+    // 趁他不注意：對方沒在看時按住，轉頭前放開
+    stealth(who,h,tip){return new Promise(r=>{const p=api.open(`<h2>${h}</h2><p>${tip}</p><img src="${ART.face(who,'n')}" alt=""><div class="ln eye"></div><div class="bar">進度<i><u></u></i></div><button class="big hold">按住動手</button>`,'lau');
+      const im=p.querySelector('img'),ln=p.querySelector('.ln'),u=p.querySelector('u'),b=p.querySelector('.hold');let hold=false,g=0,ph=0,left=1.6,last=performance.now(),run=true;
+      const show=()=>{ln.textContent=['他沒在看','他好像要轉頭了……','他在看你！放手！'][ph].replace(/他/g,who==='viv'?'她':'他');ln.dataset.p=ph;im.src=ART.face(who,['n','d','a'][ph]);};show();
+      const dn=e=>{if(e.type==='keydown'&&e.key!==' ')return;e.preventDefault();hold=true;b.classList.add('on');},upf=e=>{if(e.type==='keyup'&&e.key!==' ')return;hold=false;b.classList.remove('on');};
+      b.addEventListener('pointerdown',dn);addEventListener('pointerup',upf);addEventListener('pointercancel',upf);addEventListener('keydown',dn);addEventListener('keyup',upf);
+      const end=w=>{run=false;removeEventListener('pointerup',upf);removeEventListener('pointercancel',upf);removeEventListener('keydown',dn);removeEventListener('keyup',upf);w?SND.ok():SND.bad();api.shut();r(w);};
+      const tick=n=>{if(!run)return;const dt=Math.min(.05,(n-last)/1000);last=n;left-=dt;if(left<=0){ph=(ph+1)%3;left=ph===0?1+Math.random()*1.2:ph===1?.55:.9;show();if(ph===1)SND.tick();}
+        if(hold){if(ph===2&&left<.7)return end(false);g+=dt/3.2;}u.style.width=Math.min(100,g*100)+'%';if(g>=1)return end(true);requestAnimationFrame(tick);};requestAnimationFrame(tick);});},
+    // 找出那一個：只有一次機會
+    spot(h,tip,items,ok,cls=''){return new Promise(r=>{const p=api.open(`<h2>${h}</h2><p>${tip}</p><div class="${cls||'cards'}">${items.map((t,i)=>`<button class="ev" data-i="${i}">${esc(t)}</button>`).join('')}</div>`);p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const w=+b.dataset.i===ok;w?SND.ok():SND.bad();api.shut();r(w);});});},
+    // 快速分類：限時選左或右，list: [句子, 0 左 / 1 右]
+    sort(h,tip,L,R,list,need){return new Promise(r=>{let i=0,ok=0,run=true,t0=performance.now();const S=5;const p=api.open(`<h2>${h}</h2><p>${tip}</p><div class="ln"></div><div class="bar air">時間<i><u></u></i></div><div class="row"><button class="big" data-v="0">${L}</button><button class="big b2" data-v="1">${R}</button></div>`,'lau');
+      const ln=p.querySelector('.ln'),u=p.querySelector('u');const show=()=>{ln.textContent=`${i+1}／${list.length}　${list[i][0]}`;t0=performance.now();};show();
+      const ans=v=>{if(v===list[i][1]){ok++;SND.ok();}else SND.bad();if(++i>=list.length){run=false;api.shut();r(ok>=need);}else show();};
+      p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>ans(+b.dataset.v));
+      const tick=n=>{if(!run)return;const k=1-(n-t0)/1000/S;u.style.width=Math.max(0,k*100)+'%';if(k<=0)ans(-1);if(run)requestAnimationFrame(tick);};requestAnimationFrame(tick);});},
+    // 拼句子：每欄選一段，回傳 {i:[..], t:整句}
+    combo(h,tip,cols){return new Promise(r=>{const v=[];const draw=()=>{const p=api.open(`<h2>${h}</h2><p>${tip}</p><div class="quote"><span>${cols.map((c,i)=>v[i]===undefined?'＿＿＿':esc(c[v[i]])).join('')}</span></div><div class="combo">${cols.map((c,i)=>`<div>${c.map((t,j)=>`<button class="ev${v[i]===j?' hint':''}" data-c="${i}" data-j="${j}">${esc(t)}</button>`).join('')}</div>`).join('')}</div><div class="row"><button class="big" id="x" ${cols.some((_,i)=>v[i]===undefined)?'disabled':''}>就說這句</button></div>`);
+      p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{v[+b.dataset.c]=+b.dataset.j;SND.tick();draw();});p.querySelector('#x').onclick=()=>{api.shut();r({i:[...v],t:cols.map((c,i)=>c[v[i]]).join('')});};};draw();});},
     /* 憋笑：按住忍笑，氣會用完 */
     laugh(lines){return new Promise(r=>{
-      const p=api.open(`<h2>憋笑</h2><p>按住按鈕忍笑（也可按住空白鍵）。笑意滿了會破功，氣用完也會破功。撐過去！</p><img src="${ART.face('you','n')}" alt=""><div class="ln"></div><div class="bar">笑意<i><u></u></i></div><div class="bar air">氣<i><u></u></i></div><button class="big hold">開始</button>`,'lau');
+      const p=api.open(`<h2>憋笑</h2><p>笑意快滿了就按住，氣快沒了就放開。撐十秒就過關（也可用空白鍵）。</p><img src="${ART.face('you','n')}" alt=""><div class="ln"></div><div class="bar">笑意<i><u></u></i></div><div class="bar air">氣<i><u></u></i></div><button class="big hold">開始</button>`,'lau');
       const im=p.querySelector('img'),ln=p.querySelector('.ln'),[lu,au]=p.querySelectorAll('u'),b=p.querySelector('.hold');let L=25,A=100,h=false,t0=0,last=0,li=-1,run=false,fc='';
       const dn=e=>{if(e.type==='keydown'&&e.key!==' ')return;e.preventDefault();if(!run){run=true;b.textContent='按住忍笑';t0=last=performance.now();requestAnimationFrame(tick);return;}h=true;b.classList.add('on');},upf=e=>{if(e.type==='keyup'&&e.key!==' ')return;h=false;b.classList.remove('on');};
       b.addEventListener('pointerdown',dn);addEventListener('pointerup',upf);addEventListener('pointercancel',upf);addEventListener('keydown',dn);addEventListener('keyup',upf);
