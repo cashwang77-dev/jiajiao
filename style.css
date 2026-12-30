@@ -66,7 +66,7 @@ img{image-rendering:pixelated}
 button.ev:hover,button.ev:focus-visible{background:var(--yel)}.ev b{display:block;font-size:18px}.ev span{font-size:15px}
 .none{background:var(--ink);color:#fff}
 .quote{background:var(--plum);color:#fff;padding:13px 18px;font-size:20px;font-weight:700;margin-bottom:14px;display:flex;gap:14px;align-items:center}.quote img{width:72px;height:72px;flex:none;background:var(--yel)}
-.pur{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 12px;margin:0 0 10px;font-size:16px;align-items:center}
+.pur{display:grid;grid-template-columns:minmax(0,1fr) minmax(46px,auto);gap:2px 12px;margin:0 0 10px;font-size:16px;align-items:center}
 .pur i{grid-column:1/-1;height:14px;background:#e7e1ea;display:block}.pur u{display:block;height:100%;background:var(--red)}.pur b{text-align:right}
 .pur small{grid-column:1/-1;font-size:14px;color:#5b4e62}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
@@ -154,3 +154,21 @@ details{margin-bottom:14px}
 @media(max-height:520px){.dw button{min-height:74px;padding:6px 8px;font-size:14px}.dw b,.dw em{font-size:15px}.dwp .dt{display:none}}
 #game{transition:filter .6s}.mem #game{filter:sepia(.75) contrast(.95)}
 @media(prefers-reduced-motion:reduce){.dw button.up{animation:none}#game{transition:none}}
+
+/* 第四章：直播、讀稿機、留言區、校對 */
+#live{position:fixed;left:0;right:0;top:128px;height:0;z-index:6;pointer-events:none;font-weight:900}
+#live b,#live span{display:inline-block;padding:3px 9px;font-size:15px;color:#fff;background:#d8322a}#live b{margin-left:12px;animation:lv 1.2s steps(2) infinite}#live span{background:var(--ink)}
+@keyframes lv{50%{background:#8d1d18}}
+#live i{position:absolute;margin-top:34px;left:100%;white-space:nowrap;font-style:normal;font-size:19px;color:#fff;text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink);animation:dm 7s linear forwards}
+@keyframes dm{to{transform:translateX(calc(-100vw - 100% - 20px))}}
+.tele{display:grid;gap:10px;background:#101018;border:4px solid var(--ink);padding:14px}
+.tele button{background:#1d1d2a;color:#fff;border:3px solid #4a4a5c;padding:12px 14px;text-align:left;font-size:20px;line-height:1.45;font-weight:700}
+.tele b{display:block;font-size:15px;color:#ffc93c}.tele button:hover,.tele button:focus-visible{border-color:#ffc93c}
+.mod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mod button{min-height:88px;padding:8px;font-size:17px;font-weight:700;line-height:1.35;color:var(--ink);background:#e4dfe8;border:3px solid #b9b2c2}
+.mod button.in{background:#fff;border-color:var(--ink);animation:drop .2s}
+.prf{display:grid;gap:8px;margin:10px 0}.prf button{padding:11px 14px;text-align:left;font-size:18px;line-height:1.5;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink)}
+.prf button.up{background:#f3e2b3;animation:flip .35s}.prf em{display:block;font-style:normal;font-size:14px;color:#7d1f45}.prf mark{background:#d8322a;color:#fff;padding:0 4px}
+#game{transition:filter .6s}.dark #game{filter:brightness(.28) saturate(.6)}
+@media(max-width:620px){#live{top:150px}#live i{font-size:16px}.tele button{font-size:17px}.mod{grid-template-columns:1fr 1fr}.prf button{font-size:16px;padding:9px 11px}}
+@media(max-height:520px){#live{top:64px}#live i{margin-top:26px}.tele{padding:8px;gap:6px}.tele button{padding:7px 10px;font-size:16px}.mod button{min-height:54px;font-size:15px}.prf{gap:5px;margin:4px 0}.prf button{padding:5px 10px;font-size:14px;line-height:1.35}}
+@media(prefers-reduced-motion:reduce){#live i{left:auto;right:12px;animation:none}#live b,.prf button.up,.mod button.in{animation:none}}
