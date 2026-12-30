@@ -56,7 +56,7 @@ const UI=(()=>{
     goal(t,ids=[]){const g=$('#goal');g.hidden=!t;g.textContent=t||'';if(ids.length<2)return;
       const w=document.createElement('div');w.className='go';w.textContent=ids.map(id=>id==='machine'?'咖啡機（茶水間）':`${CAST[id].name}（${OFF.roomOf(id)}）`).join('、');g.append(w);},
     near(id){const a=$('#act'),show=!!id&&OFF.isFree()&&dlg.hidden&&panel.hidden;a.hidden=!show;if(show){const t=(id==='machine'?'查看':'和'+(CAST[id].name)+'說話')+(touch?'':'（E）');if(a.textContent!==t)a.textContent=t;}st.hidden=!(touch&&OFF.isFree()&&panel.hidden);},
-    open(html,cls=''){panel.innerHTML=`<div class="pn ${cls}">${html}</div>`;panel.hidden=false;panel.scrollTop=0;return panel.firstChild;},
+    open(html,cls=''){panel.innerHTML=`<div class="pn ${cls}">${html}</div>`;panel.hidden=false;panel.scrollTop=0;if(html.includes('class="endt"'))ENDS.mark(panel.firstChild);return panel.firstChild;},
     shut(){panel.hidden=true;panel.innerHTML='';},
     evs(btn){return G.ev.map(k=>{const e=EV[k];return btn?`<button class="ev" data-e="${k}"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></button>`:`<div class="ev"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`;}).join('');},
     book(){const was=OFF.isFree();if(was)OFF.free(false);const p=api.open(`<h2>雞毛收藏冊</h2><p>${G.ev.length?'開會時，這些會派上用場。':'還是空的。去各單位走走，大家都很想聊。'}</p><div class="cards one">${api.evs(false)}</div><div class="row"><button class="big b2" id="x">闔上</button></div>`);p.querySelector('#x').onclick=()=>{api.shut();if(was)OFF.free(true);};},

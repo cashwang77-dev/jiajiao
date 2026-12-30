@@ -190,3 +190,15 @@ details{margin-bottom:14px}
 @media(max-width:620px){.kys button{height:160px}.sus{grid-template-columns:1fr 1fr;gap:8px}.sus button{padding:8px;font-size:15px}.sus img{width:52px;height:52px}}
 @media(max-height:520px){.kys button{height:110px}.kst{margin:0 0 6px}.sus{gap:6px;margin-top:8px}.sus button{padding:5px;font-size:14px;line-height:1.3}.sus img{width:40px;height:40px;margin-bottom:2px}.sus b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.kys button{transition:none}.sus button{animation:none}}
+/* 標題：一個主要按鈕、會說話的合照、章節與結局 */
+body:has(#title:not([hidden])) #panel{z-index:50}
+#tt .go{font-size:23px;padding:14px 40px;min-height:60px}#tt .go:disabled{background:#6a5d70;color:#fff;opacity:1}#tt .ln2{background:none;outline:2px solid #fff;outline-offset:-2px}#tt .ln2:hover{background:#3a2c44}
+#say{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border:4px solid var(--ink);padding:7px 14px;width:max-content;max-width:calc(100% - 24px);font-size:18px;line-height:1.4;font-weight:700}#say b{display:block;font-size:14px;color:#7d1f45}
+#say.in{animation:sayin .28s steps(4)}@keyframes sayin{from{transform:translate(-50%,14px) scale(.9);opacity:0}}
+.endt .got{font-size:15px;margin-top:6px;font-weight:700;color:#ffe08a}
+.chh{display:flex;justify-content:space-between;align-items:center;gap:12px}.chh h2{margin:0}
+.chp{border-top:3px solid var(--ink);padding:12px 0}.chp>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center}.chp>div>b{font-size:19px;line-height:1.35}.chp .big{min-height:44px;font-size:16px;padding:6px 18px}
+.chp ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.chp li{background:#e4dfe8;color:#5b4e62;padding:0 10px;min-height:36px;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}.chp li.on{background:var(--yel);color:var(--ink);padding-left:2px}.chp li img{width:32px;height:32px}
+@media(max-width:640px){#tt .row{width:100%}#tt .go{width:100%}#tt .ln2,#tt .b3{flex:1 1 auto;padding:11px 12px;font-size:17px}.chp>div{grid-template-columns:minmax(0,1fr) auto}.chp>div>b{grid-column:1}.chp>div>span{grid-column:1;grid-row:2}.chp .big{grid-column:2;grid-row:1/3}}
+@media(max-height:520px){#say{font-size:15px;padding:3px 12px}#tt .go{min-height:52px;padding:8px 32px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){#say.in{animation:none}}

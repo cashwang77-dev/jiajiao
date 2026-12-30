@@ -26,6 +26,7 @@ function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（�
     const m=Math.round(w/2);
     // 金句匾額
     const fw=Math.min(w-16,210);R(m-fw/2,8,fw,28,'#8a5a12');R(m-fw/2+1,9,fw-2,26,'#ffc93c');R(m-fw/2+4,12,fw-8,20,'#7d1f45');const q=document.querySelector('#plq');q.hidden=b<100;q.style.cssText=`left:${(m-fw/2+4)*k}px;top:${12*k}px;width:${(fw-8)*k}px;height:${20*k}px;font-size:${Math.min(10*k,(fw-20)*k/12.5)}px`;
+    const sy=document.querySelector('#say');if(sy){const lo=(b<100?4:40)*k,hi=(b-68)*k;sy.hidden=false;const h=sy.offsetHeight;sy.hidden=hi-lo<h;sy.style.top=Math.round((lo+hi-h)/2)+'px';}
     // 人物：後排老闆、前排特助與你
     const P=(id,f,x,y,s=1,fl)=>{const im=ART.portrait(id,f);g.save();g.translate(Math.round(x),Math.round(y));if(fl)g.scale(-1,1);g.drawImage(im,-20*s,-40*s,40*s,40*s);g.restore();};
     if(b<100)g.fillStyle='#d8322a',g.fillRect(0,0,w,b-24);const u=Math.min(46,w/5.3);
@@ -35,12 +36,40 @@ function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（�
     g.setTransform(1,0,0,1,0,0);
   };return [c,wall];
 }
+const CHN=[['第一章','咖啡有點酸'],['第二章','我在國外都這樣做'],['第三章','選邊站'],['第四章','爸，你根本不懂'],['第五章','那我們現在，要捧誰？'],['最終章','最後一堂課']];
+const SAYS=[['man','把這裡當自己家。碗自己洗。'],['gao','夫人說得好！臣這就去洗！'],['viv','很棒耶。我剛剛也是這樣想的。'],['yi','誰在拍？我這邊不上相，重來。'],['bo','大家笑得很好。……今天是什麼日子？']];
+// 結局收集：名字、頭像。看過的存在這台裝置
+const ENDS={all:[
+  [['照妖鏡','viv','a'],['青出於藍','viv','h'],['雞毛初長','gao','s'],['人情債','jiang','n'],['背鍋俠','you','d'],['苟活','jiang','n']],
+  [['抽屜管理員','man','h'],['對號入座','qiu','s'],['共犯','yi','n'],['薪情慘淡','pao','o'],['白紙一張','ye','h']],
+  [['膠帶上的人','qiu','s'],['雙面膠','viv','h'],['收信人','man','d'],['夫人的人','man','h'],['策略長的人','yi','s'],['兩邊都不是人','ye','h']],
+  [['作者','wei','d'],['熱搜第一','viv','h'],['絕版','yi','d'],['此處停頓','bo','h'],['第八十七頁','yi','n'],['下一位作者','bo','h']],
+  [['人人都有把柄','ye','h'],['我姓高','gao','n'],['郭安','guo','h'],['借過','you','d'],['謝謝你，小郭','man','h'],['換了一張椅子','guo','s']],
+  [['體面收場','man','h'],['全部播出','ye','d'],['一起下班','du','h'],['一個人下班','you','n'],['我不會，請教我','yi','n'],['還差一顆','yi','d'],['你也變了','you','s']]],
+  get(){try{const a=JSON.parse(localStorage.jj_end||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}},
+  n(ch){const a=this.get();return this.all[ch-1].filter(e=>a.includes(ch+e[0])).length;},
+  sum(){return this.all.reduce((s,_,i)=>s+this.n(i+1),0);},
+  mark(p){const n=p.querySelector('.endt h2').textContent,a=this.get(),nw=!a.includes(G.ch+n);if(nw){a.push(G.ch+n);try{localStorage.jj_end=JSON.stringify(a);}catch(e){}}
+    const b=document.createElement('p');b.className='got';b.textContent=`${nw?'新結局！':'這個看過了。'}本章已收集 ${this.n(G.ch)}／${this.all[G.ch-1].length}`;p.querySelector('.endt h2').after(b);}
+};
+function chapters(sv,go){
+  const a=ENDS.get(),p=UI.open(`<div class="chh"><h2>章節與結局</h2><button class="big b2" id="x">關閉</button></div><p>每一章都能直接玩。照順序玩，後面的人會記得你做過的事。</p>${CHN.map(([k,n],i)=>`<section class="chp"><div><b>${k}　${n}</b><span>結局 ${ENDS.n(i+1)}／${ENDS.all[i].length}</span><button class="big" data-ch="${i+1}" aria-label="玩${k}">${i?'開始':'從頭玩'}</button></div><ul>${ENDS.all[i].map(e=>a.includes(i+1+e[0])?`<li class="on"><img src="${ART.face(e[1],e[2])}" alt="">${e[0]}</li>`:'<li>？？？</li>').join('')}</ul></section>`).join('')}`);
+  p.querySelector('#x').onclick=UI.shut;
+  p.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ch,run=()=>{UI.shut();go(n);};if(!sv)return run();
+    const q=UI.open(`<h2>要放棄目前的進度嗎？</h2><p>你正在玩${CHN[sv.ch-1][0]}「${CHN[sv.ch-1][1]}」。開始${CHN[n-1][0]}，這份進度會被蓋掉。收集到的結局會留著。</p><div class="row"><button class="big" id="k">留著進度</button><button class="big b2" id="y">蓋掉，開始${CHN[n-1][0]}</button></div>`);
+    q.querySelector('#k').onclick=()=>chapters(sv,go);q.querySelector('#y').onclick=run;});
+}
 function title(){
   const t=$('#title'),sv=SAVE.get();t.hidden=false;UI.hud(false);UI.goal('');
-  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="tt"><div><h1>幸福企業</h1><p>恭喜錄取。大家都很期待認識你。</p></div><div class="row">${sv&&(sv.ph||sv.ch>1)?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<button class="big b2" style="outline:2px solid #fff" id="c2">第二章</button><button class="big b2" style="outline:2px solid #fff" id="c3">第三章</button><button class="big b2" style="outline:2px solid #fff" id="c4">第四章</button><button class="big b2" style="outline:2px solid #fff" id="c5">第五章</button><button class="big b2" style="outline:2px solid #fff" id="c6">最終章</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">全劇六章，每章約 15 分鐘，進度自動儲存。後面的章節，會記得你前面做過的事。點畫面就會走過去，點人物可以說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
+  const on=sv&&(sv.ph||sv.ch>1);
+  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="say" aria-hidden="true"><b></b><span></span></div><div id="tt"><div><h1>幸福企業</h1><p>${on?`${CHN[sv.ch-1][0]}「${CHN[sv.ch-1][1]}」，你的位子還留著。`:'恭喜錄取。大家都很期待認識你。'}</p></div><div class="row"><button class="big go" id="${on?'go2':'go'}">${on?'繼續上班':'第一天報到'}</button><button class="big ln2" id="bCh">章節與結局　${ENDS.sum()}／36</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">免費玩到結局，全劇六章，每章約 15 分鐘，進度自動儲存。點畫面走路，點人物說話，也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
   const [c,draw]=poster();t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
-  const start=g=>{removeEventListener('resize',rs);SND.init();G=g;t.hidden=true;run();};
-  $('#go').onclick=()=>start(fresh());$('#c2').onclick=()=>start(fresh2());$('#c3').onclick=()=>start(fresh3());$('#c4').onclick=()=>start(fresh4());$('#c5').onclick=()=>start(fresh5());$('#c6').onclick=()=>start(fresh6());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
+  let gone;const start=g=>{if(gone)return;gone=1;SND.init();const b=$('#go2')||$('#go');b.disabled=true;b.textContent='辦公室開門中……';OFF.readyP.then(()=>{removeEventListener('resize',rs);G=g;t.hidden=true;run();});}; // 場景還沒建好就開演會卡住，先等
+  if($('#go'))$('#go').onclick=()=>start(fresh());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
+  $('#bCh').onclick=()=>chapters(on?sv:null,n=>start([fresh,fresh2,fresh3,fresh4,fresh5,fresh6][n-1]()));
+  // 合照上的人輪流說一句
+  const say=$('#say');let i=0;const talk=()=>{if(!say.isConnected||t.hidden)return clearInterval(tm);const [id,x]=SAYS[i++%SAYS.length];say.children[0].textContent=CAST[id].name;say.children[1].textContent=x;say.classList.remove('in');void say.offsetWidth;say.classList.add('in');};
+  const tm=setInterval(talk,3600);talk();
 }
 async function run(){
   UI.hud(true);const st=e=>window.GSTAT&&GSTAT(e);st('start');
