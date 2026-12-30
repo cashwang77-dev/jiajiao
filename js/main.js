@@ -14,6 +14,9 @@ const fresh4=()=>{const c=CARRY3.get(),o=c||CARRY2.get()||CARRY.get(),g={...fres
 // 第四章做過的事，帶進第五章
 const CARRY4={put(){try{localStorage.jj_c4=JSON.stringify({name:G.name,s:G.s,d:G.d,dirt:G.dirt,fh:G.fh,hp:G.hp,tr:G.tr,win:G.win});}catch(e){}},get(){try{return JSON.parse(localStorage.jj_c4||'null');}catch(e){return null;}}};
 const fresh5=()=>{const c=CARRY4.get(),o=c||CARRY3.get()||CARRY2.get()||CARRY.get(),g={...fresh(),ch:5,c4:c};if(o){g.name=o.name;g.s={...g.s,...o.s,sa:Math.max(60,o.s.sa)};}return g;};
+// 第五章做過的事，帶進第六章
+const CARRY5={put(){try{localStorage.jj_c5=JSON.stringify({name:G.name,s:G.s,d:G.d,dirt:G.dirt,fh:G.fh,hp:G.hp,tr:G.tr,win:G.win});}catch(e){}},get(){try{return JSON.parse(localStorage.jj_c5||'null');}catch(e){return null;}}};
+const fresh6=()=>{const c=CARRY5.get(),o=c||CARRY4.get()||CARRY3.get()||CARRY2.get()||CARRY.get(),g={...fresh(),ch:6,c5:c};if(o){g.name=o.name;g.s={...g.s,...o.s,sa:Math.max(60,o.s.sa)};}return g;};
 const KOFI='https://ko-fi.com/cash703856';
 function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（刻意不點破）
   const c=document.createElement('canvas');const wall=()=>{
@@ -34,18 +37,18 @@ function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（�
 }
 function title(){
   const t=$('#title'),sv=SAVE.get();t.hidden=false;UI.hud(false);UI.goal('');
-  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="tt"><div><h1>幸福企業</h1><p>恭喜錄取。大家都很期待認識你。</p></div><div class="row">${sv&&(sv.ph||sv.ch>1)?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<button class="big b2" style="outline:2px solid #fff" id="c2">第二章</button><button class="big b2" style="outline:2px solid #fff" id="c3">第三章</button><button class="big b2" style="outline:2px solid #fff" id="c4">第四章</button><button class="big b2" style="outline:2px solid #fff" id="c5">第五章</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">共五章，每章約 15 分鐘，進度自動儲存。後面的章節，會記得你前面做過的事。點畫面就會走過去，點人物可以說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
+  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="tt"><div><h1>幸福企業</h1><p>恭喜錄取。大家都很期待認識你。</p></div><div class="row">${sv&&(sv.ph||sv.ch>1)?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<button class="big b2" style="outline:2px solid #fff" id="c2">第二章</button><button class="big b2" style="outline:2px solid #fff" id="c3">第三章</button><button class="big b2" style="outline:2px solid #fff" id="c4">第四章</button><button class="big b2" style="outline:2px solid #fff" id="c5">第五章</button><button class="big b2" style="outline:2px solid #fff" id="c6">最終章</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">全劇六章，每章約 15 分鐘，進度自動儲存。後面的章節，會記得你前面做過的事。點畫面就會走過去，點人物可以說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
   const [c,draw]=poster();t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
   const start=g=>{removeEventListener('resize',rs);SND.init();G=g;t.hidden=true;run();};
-  $('#go').onclick=()=>start(fresh());$('#c2').onclick=()=>start(fresh2());$('#c3').onclick=()=>start(fresh3());$('#c4').onclick=()=>start(fresh4());$('#c5').onclick=()=>start(fresh5());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
+  $('#go').onclick=()=>start(fresh());$('#c2').onclick=()=>start(fresh2());$('#c3').onclick=()=>start(fresh3());$('#c4').onclick=()=>start(fresh4());$('#c5').onclick=()=>start(fresh5());$('#c6').onclick=()=>start(fresh6());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
 }
 async function run(){
   UI.hud(true);const st=e=>window.GSTAT&&GSTAT(e);st('start');
-  for(;;){const L=G.ch===5?PH5:G.ch===4?PH4:G.ch===3?PH3:G.ch===2?PH2:PH;CAST.jiang.role=G.ch>2?'外包廠商':'總務部';CAST.you.name=G.name&&G.name!=='新來的'?G.name:'你';let r;
+  for(;;){const L=G.ch===6?PH6:G.ch===5?PH5:G.ch===4?PH4:G.ch===3?PH3:G.ch===2?PH2:PH;CAST.jiang.role=G.ch>2?'外包廠商':'總務部';CAST.you.name=G.name&&G.name!=='新來的'?G.name:'你';let r;
     while(G.ph<L.length){ // first／clear 只計第一章，和舊資料才能比較
       if(G.ch===1){if(G.ph>=6)st('first');if(G.ph===L.length-1){st('clear');CARRY.put();}}
-      if(G.ch===2&&G.ph===L.length-1)CARRY2.put();if(G.ch===3&&G.ph===L.length-1)CARRY3.put();if(G.ch===4&&G.ph===L.length-1)CARRY4.put();
+      if(G.ch===2&&G.ph===L.length-1)CARRY2.put();if(G.ch===3&&G.ph===L.length-1)CARRY3.put();if(G.ch===4&&G.ph===L.length-1)CARRY4.put();if(G.ch===5&&G.ph===L.length-1)CARRY5.put();
       SAVE.put();r=await L[G.ph]();await crackCheck();G.ph++;}
-    SAVE.del();if(r!=='next')break;G=[fresh2,fresh3,fresh4,fresh5][G.ch-1]();UI.stats();}
+    SAVE.del();if(r!=='next')break;G=[fresh2,fresh3,fresh4,fresh5,fresh6][G.ch-1]();UI.stats();}
   title();}
 OFF.boot();title();

@@ -19,6 +19,7 @@ const SND=(()=>{
     bad(){if(!ac)return;tone(200,ac.currentTime,.4,'sawtooth',.07,70);},
     get(){if(!ac)return;tone(hz(79),ac.currentTime,.08,'square',.05);tone(hz(86),ac.currentTime+.08,.2,'square',.05);},
     hit(){if(!ac)return;tone(150,ac.currentTime,.22,'square',.11,45);},
+    note(n){if(ac)tone(hz(n),ac.currentTime,.5,'triangle',.14);},
     tick(){if(ac)tone(900,ac.currentTime,.03,'square',.02);}
   };
 })();

@@ -347,10 +347,10 @@ async()=>{
   const jn=['沒辦成','還給本人','交上去'];
   const p=UI.open(`<div class="endt"><img src="${ART.face(E[1],E[2])}" alt=""><div><p>第五章結尾</p><h2>${E[0]}</h2></div></div><p style="font-size:19px">${E[3]}</p>
   <div class="two"><div><h2 style="font-size:21px">秘密去向</h2>${J5.map(k=>`<div class="pur"><span>${CAST[RING[k]].name}：${TAG[RING[k]]}</span><b>${k in J?jn[J[k]]:'還在流動'}</b></div>`).join('')}<div class="pur"><span>你正眼看過清潔人員</span><b>${D.see||0} 次</b></div><h2 style="font-size:21px">本週薪資單</h2><div class="pay"><p><span>姓名：${F===2?'小郭':esc(G.name)}</span><b>保管員</b></p>${PAY.map(([t,n])=>`<p><span>${t}</span><b>${n<0?'−':''}${Math.abs(n)}</b></p>`).join('')}<p class="net"><span>${net<0?'倒欠公司':'實領'}</span><b>${Math.abs(net)}</b></p><small>公司備註：本公司目前沒有名字，薪水暫時不知道該由誰發。</small></div></div>
-  <div><h2 style="font-size:21px">留任考績</h2><div class="grade"><b>${R}</b><p>${GN}</p></div>${RV.map(([k,t])=>`<div class="rv"><img src="${ART.face(k,'s')}" alt=""><p><b>${k==='guo'?(D.nmd?'郭安':'清潔人員'):CAST[k].name}</b>${t}</p></div>`).join('')}<h2 style="font-size:21px">23:58，最後一封信</h2><div class="quote" style="font-size:22px">問「她拆鋼琴那年，是誰叫她彈的」那封信，不是我寄的。我的帳號，還有別人在用。</div><h2 style="font-size:21px">下一章：最後一堂課</h2><p>若頤找到了一顆琴鍵，還差八十七顆。有人把其他的，一顆一顆，寄到了公司。目前製作中。</p><p style="background:#ffc93c;padding:10px 14px">${TIP}</p></div></div>
-  <div class="row"><button class="big" id="x">回到標題</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div>`);
+  <div><h2 style="font-size:21px">留任考績</h2><div class="grade"><b>${R}</b><p>${GN}</p></div>${RV.map(([k,t])=>`<div class="rv"><img src="${ART.face(k,'s')}" alt=""><p><b>${k==='guo'?(D.nmd?'郭安':'清潔人員'):CAST[k].name}</b>${t}</p></div>`).join('')}<h2 style="font-size:21px">23:58，最後一封信</h2><div class="quote" style="font-size:22px">問「她拆鋼琴那年，是誰叫她彈的」那封信，不是我寄的。我的帳號，還有別人在用。</div><h2 style="font-size:21px">下一章：最後一堂課</h2><p>若頤找到了一顆琴鍵，還差八十七顆。有人把其他的，一顆一顆，寄到了公司。</p><p style="background:#ffc93c;padding:10px 14px">${TIP}</p></div></div>
+  <div class="row"><button class="big" id="nx">進入最終章</button><button class="big b2" id="x">回到標題</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div>`);
   $('#fade').classList.remove('on');
-  return new Promise(r=>{p.querySelector('#x').onclick=()=>{UI.shut();r();};});
+  return new Promise(r=>{p.querySelector('#x').onclick=()=>{UI.shut();r();};p.querySelector('#nx').onclick=()=>{UI.shut();r('next');};});
 }
 ];
 /* 正眼看過清潔人員幾次 */
