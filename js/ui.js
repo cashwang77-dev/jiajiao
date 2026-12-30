@@ -1,7 +1,7 @@
 /* 介面：對話、選項、數值、面板 */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const FACEBG={man:'#e79ab0',yi:'#c9b8e8',bo:'#d9bd8c',gao:'#8f9ad0',viv:'#8fd8c2',mom:'#f3d9b8',you:'#ffc93c',jiang:'#9cc4dd',qiu:'#a9bbe0',ye:'#ffe08a',wei:'#c7cfb4',fang:'#ffb37a',kid:'#e8dcc0'};
+const FACEBG={man:'#e79ab0',yi:'#c9b8e8',bo:'#d9bd8c',gao:'#8f9ad0',viv:'#8fd8c2',mom:'#f3d9b8',you:'#ffc93c',jiang:'#9cc4dd',qiu:'#a9bbe0',ye:'#ffe08a',wei:'#c7cfb4',fang:'#ffb37a',kid:'#e8dcc0',sao:'#b9d3cb',guo:'#e6ddd0'};
 const STATS=[['mo','士氣','#ffc93c'],['bo','爸爸','#d9bd8c'],['ma','媽媽','#f07b9c'],['yi','女兒','#b79af0'],['sa','理智','#46c7a2']];
 const wait=ms=>new Promise(r=>setTimeout(r,UI.fast()?Math.min(ms,60):ms));
 const UI=(()=>{

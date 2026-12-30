@@ -395,9 +395,9 @@ async()=>{
   const jn={0:'沒有人管',1:'你辦好了',2:'你動過手腳'};
   const p=UI.open(`<div class="endt"><img src="${ART.face(E[1],E[2])}" alt=""><div><p>第四章結尾</p><h2>${E[0]}</h2></div></div><p style="font-size:19px">${E[3]}</p>
   <div class="two"><div><h2 style="font-size:21px">發表會檢討</h2>${J4.map(k=>`<div class="pur"><span>${CAST[k].name}：${{zhe:'讀稿機',du:'哭場',ye:'讀者',ai:'背板',pao:'攤位',gao:'司儀',viv:'直播'}[k]}</span><b>${jn[J[k]||0]}</b></div>`).join('')}<div class="pur"><span>補回去的「沒有」</span><b>${D.no||0}／4</b></div><h2 style="font-size:21px">本週薪資單</h2><div class="pay"><p><span>姓名：${esc(G.name)}</span><b>總召</b></p>${PAY.map(([t,n])=>`<p><span>${t}</span><b>${n<0?'−':''}${Math.abs(n)}</b></p>`).join('')}<p class="net"><span>${net<0?'倒欠公司':'實領'}</span><b>${Math.abs(net)}</b></p><small>公司備註：${net<0?'可用新書抵。一本抵十元。':'其中一半，將以新書發放。'}</small></div></div>
-  <div><h2 style="font-size:21px">讀者票選考績</h2><div class="grade"><b>${R}</b><p>${GN}</p></div>${RV.map(([k,t])=>`<div class="rv"><img src="${ART.face(k,'s')}" alt=""><p><b>${CAST[k].name}</b>${t}</p></div>`).join('')}<h2 style="font-size:21px">23:58，又一封信</h2><div class="quote" style="font-size:22px">刪掉「沒有」那兩個字的人，是我。夫人只說，書名不吉利。我刪了四百零九個。</div><h2 style="font-size:21px">下一章：離職潮</h2><p>看完直播，五十個人裡，有二十七個人回家想了一晚。週一早上，小葉的離職表印不夠了。目前製作中。</p><p style="background:#ffc93c;padding:10px 14px">${TIP}</p></div></div>
-  <div class="row"><button class="big" id="x">回到標題</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div>`);
+  <div><h2 style="font-size:21px">讀者票選考績</h2><div class="grade"><b>${R}</b><p>${GN}</p></div>${RV.map(([k,t])=>`<div class="rv"><img src="${ART.face(k,'s')}" alt=""><p><b>${CAST[k].name}</b>${t}</p></div>`).join('')}<h2 style="font-size:21px">23:58，又一封信</h2><div class="quote" style="font-size:22px">刪掉「沒有」那兩個字的人，是我。夫人只說，書名不吉利。我刪了四百零九個。</div><h2 style="font-size:21px">下一章：離職潮</h2><p>看完直播，五十個人裡，有二十七個人回家想了一晚。週一早上，小葉的離職表印不夠了。</p><p style="background:#ffc93c;padding:10px 14px">${TIP}</p></div></div>
+  <div class="row"><button class="big" id="nx">進入第五章</button><button class="big b2" id="x">回到標題</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div>`);
   $('#fade').classList.remove('on');
-  return new Promise(r=>{p.querySelector('#x').onclick=()=>{UI.shut();r();};});
+  return new Promise(r=>{p.querySelector('#x').onclick=()=>{UI.shut();r();};p.querySelector('#nx').onclick=()=>{UI.shut();r('next');};});
 }
 ];

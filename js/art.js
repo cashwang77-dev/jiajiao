@@ -16,6 +16,11 @@ const CAST = {
   zhe:  { name:'阿哲',     role:'資訊部', skin:'#f0c8a2', hair:'#22222c', st:'messy', top:'#3c4250', col:'#8f98ad', glass:'#111', leg:'#2b3550', head:1 },
   du:   { name:'杜老師',   role:'課程部', skin:'#f5d0ae', hair:'#3a2320', st:'bun', top:'#9a78b8', col:'#fff', pearl:1, leg:'#5b4370', skirt:1 },
   mom:  { name:'媽媽',     role:'', skin:'#eec39c', hair:'#6b5a56', st:'bob', top:'#8aa4b5', col:'#f4efe6', leg:'#4a4f5e', skirt:1 },
+  sao:  { name:'清潔人員', role:'', skin:'#e8c09a', hair:'#4a4744', st:'short', top:'#7fa39a', col:'#c9e0d6', leg:'#4b5a5a', mask:1 },
+  guo:  { name:'？？？',   role:'', skin:'#e8c09a', hair:'#4a4744', st:'short', top:'#dfe3e0', col:'#ffffff', leg:'#4b5a5a' },
+  q1:   { name:'同事',     role:'第一位', skin:'#f2c9a0', hair:'#4d3324', st:'bob', top:'#b59a62', col:'#fff', leg:'#3a3c4c', skirt:1 },
+  q2:   { name:'同事',     role:'第十九位', skin:'#e5b88d', hair:'#2a2226', st:'short', top:'#6f8fb8', col:'#fff', leg:'#3a3c4c' },
+  q3:   { name:'同事',     role:'第二十位', skin:'#f9dcc0', hair:'#6b4a2e', st:'long', top:'#7da07a', col:'#fff', leg:'#3a3c4c', skirt:1 },
   kid:  { name:'七歲的若頤', role:'', skin:'#f9dcc0', hair:'#8a4b26', st:'pony', top:'#f3b9c4', col:'#ffffff', leg:'#d9808f', skirt:1 }
 };
 // 背景同事
@@ -86,6 +91,7 @@ const ART = (() => {
     if(s.glass){const q=s.glass;[[13],[21]].forEach(([x])=>{R(x,15,6,1,q);R(x,21,6,1,q);R(x,15,1,7,q);R(x+5,15,1,7,q);});R(19,17,2,1,q);}
     if(s.shade){R(13,5,14,1,'#17171f');R(13,6,5,3,'#17171f');R(21,6,6,3,'#17171f');R(14,6,2,1,'#6b6f86');R(22,6,2,1,'#6b6f86');}
     if(face==='o'){R(30,8,2,3,'#8fd4f2');}
+    if(s.mask){R(13,20,14,8,'#eef6fa');R(12,20,1,2,'#cfdfe6');R(27,20,1,2,'#cfdfe6');R(14,23,12,1,'#cfdfe6');R(14,26,12,1,'#cfdfe6');}
     return c;
   }
 
@@ -122,6 +128,7 @@ const ART = (() => {
       if(s.st==='pony'){if(up)R(7,9,2,5,Hd);else R(side?1:12,4,2,6,H);}
       if(s.st==='cap'){R(3,1,10,3,'#2f6f9a');if(!up)R(side?8:3,4,side?6:10,1,'#245677');}
       if(s.st==='messy'){R(4,1,2,1,H);R(8,1,3,1,H);}
+      if(s.mask&&!up)R(side?8:4,8,side?5:8,3,'#eef6fa');
       if(s.head){R(side?6:2,5,side?2:1,3,'#d8322a');if(!side)R(13,5,1,3,'#d8322a');}
       if(s.shade&&!up)R(side?7:4,2,side?5:8,1,'#17171f');
     }});
