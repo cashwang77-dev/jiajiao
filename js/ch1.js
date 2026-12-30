@@ -46,7 +46,7 @@ const STAFF={pao:[30,29.6,'d'],ai:[38.8,29.4,'d'],zhe:[40,18.9,'d'],du:[6,29,'d'
 const HOME={...STAFF,jiang:[36.2,17.2,'d'],qiu:[12.9,17,'d'],ye:[30.2,17,'d'],wei:[5,17,'d'],gao:[11.3,5.2,'d'],viv:[16.3,5.2,'d']};
 
 function setName(v){G.name=v||'新來的';CAST.you.name=v||'你';}
-async function crackCheck(){if(G.s.sa>0)return;if(G.ch===2)return crack2();G.crack++;UI.close();OFF.shake(.01,400);
+async function crackCheck(){if(G.s.sa>0)return;if(G.ch===2)return crack2();if(G.ch===3)return crack3();G.crack++;UI.close();OFF.shake(.01,400);
   await nar('你的理智歸零。嘴巴不再向大腦請示。');
   await you('我入職不到一天，被叫過「喂」、「那個」和「新來的」。你們一堂課收四千八，教別人怎麼尊重人。那筆錢，是詐騙所得。','a');
   await nar('整層樓安靜了五秒。接著有人小聲鼓掌，又很快假裝在打蚊子。');

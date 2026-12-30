@@ -366,9 +366,9 @@ async()=>{
   const TIP='本章共有五種結尾。'+(ok<6?'提示：六個崗位裡，有三個放錯人反而更好。看數字，別看表情。':'試試看，課堂報告換一種用法。');
   const p=UI.open(`<div class="endt"><img src="${ART.face(E[1],E[2])}" alt=""><div><p>第二章結尾</p><h2>${E[0]}</h2></div></div><p style="font-size:19px">${E[3]}</p>
   <div class="two"><div><h2 style="font-size:21px">誰放對了位置</h2><p>六個崗位，撐住 ${ok} 個。若頤的話，你聽懂了 ${G.win||0}／3 句。</p>${Object.keys(POST).map(k=>`<div class="pur"><span>${POST[k].n}：${G.post[k]?POST[k].b:POST[k].w}</span><b>${right(k)?'對':'錯'}</b></div>`).join('')}<p>若頤的點子，有一半是對的。只是她自己不知道是哪一半。</p><h2 style="font-size:21px">本週薪資單</h2><div class="pay"><p><span>姓名：${esc(G.name)}</span><b>系統登記：（空白）</b></p>${PAY.map(([t,n])=>`<p><span>${t}</span><b>${n<0?'−':''}${Math.abs(n)}</b></p>`).join('')}<p class="net"><span>實領</span><b>${net}</b></p><small>公司備註：夥伴不領薪水，本單僅供懷念。</small></div></div>
-  <div><h2 style="font-size:21px">第一週考績</h2><div class="grade"><b>${gr}</b><p>${GN}</p></div>${RV.map(([k,t])=>`<div class="rv"><img src="${ART.face(k,'s')}" alt=""><p><b>${CAST[k].name}</b>${t}</p></div>`).join('')}<h2 style="font-size:21px">23:58，一封新信</h2><p>寄件人是前任助理，那個已經離職的帳號。信裡只有一句：</p><div class="quote" style="font-size:24px">她拆鋼琴那年，是誰叫她彈的？</div><h2 style="font-size:21px">下一章：選邊站</h2><p>母女同時發出人事令。每位同仁都有兩個主管、兩份考績，和一張選邊站的同意書。目前製作中。</p><p style="background:#ffc93c;padding:10px 14px">${TIP}</p></div></div>
-  <div class="row"><button class="big" id="x">回到標題</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div>`);
+  <div><h2 style="font-size:21px">第一週考績</h2><div class="grade"><b>${gr}</b><p>${GN}</p></div>${RV.map(([k,t])=>`<div class="rv"><img src="${ART.face(k,'s')}" alt=""><p><b>${CAST[k].name}</b>${t}</p></div>`).join('')}<h2 style="font-size:21px">23:58，一封新信</h2><p>寄件人是前任助理，那個已經離職的帳號。信裡只有一句：</p><div class="quote" style="font-size:24px">她拆鋼琴那年，是誰叫她彈的？</div><h2 style="font-size:21px">下一章：選邊站</h2><p>母女同時發出人事令。每位同仁都有兩個主管、兩份考績，和一張選邊站的同意書。</p><p style="background:#ffc93c;padding:10px 14px">${TIP}</p></div></div>
+  <div class="row"><button class="big" id="nx">進入第三章</button><button class="big b2" id="x">回到標題</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div>`);
   $('#fade').classList.remove('on');
-  return new Promise(r=>{p.querySelector('#x').onclick=()=>{UI.shut();r();};});
+  return new Promise(r=>{p.querySelector('#x').onclick=()=>{UI.shut();r();};p.querySelector('#nx').onclick=()=>{UI.shut();r('next');};});
 }
 ];

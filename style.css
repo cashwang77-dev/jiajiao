@@ -144,3 +144,13 @@ details{margin-bottom:14px}
 @media(prefers-reduced-motion:reduce){.lots button,.lots button.up,.rp{animation:none}}
 
 @media (min-width:900px){.rps{grid-template-columns:repeat(3,1fr)!important}}
+
+/* 第三章：抽屜、回憶 */
+.dw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.dw button{min-height:128px;padding:10px;background:#e6c48f;color:var(--ink);border:4px solid var(--ink);text-align:left;display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:1.45}
+.dw b{font-size:18px;font-weight:900}.dw em{font-style:normal;font-weight:900;font-size:18px;color:#c4161c}
+.dw button:hover:not(:disabled){background:#ffc93c}.dw button:disabled{opacity:.45}.dw button.up{background:#fff;animation:flip .35s}
+@media(max-width:620px){.dw{grid-template-columns:1fr 1fr;gap:8px}.dw button{min-height:104px;font-size:15px}.dw b,.dw em{font-size:16px}}
+@media(max-height:520px){.dw button{min-height:74px;padding:6px 8px;font-size:14px}.dw b,.dw em{font-size:15px}.dwp .dt{display:none}}
+#game{transition:filter .6s}.mem #game{filter:sepia(.75) contrast(.95)}
+@media(prefers-reduced-motion:reduce){.dw button.up{animation:none}#game{transition:none}}

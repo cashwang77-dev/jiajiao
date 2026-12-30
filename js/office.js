@@ -99,7 +99,7 @@ const OFF=(()=>{
   function actor(id,x,y,dir='d'){
     let a=A[id];
     if(!a){a=A[id]={s:sc.add.sprite(0,0,'c_'+id,0).setOrigin(.5,1),dir,mv:false};}
-    a.s.setPosition(px(x),px(y)).setVisible(true).setAngle(0);a.dir=dir;a.mv=false;a.home=[x,y];if(id==='you')pl=a;return a;
+    a.s.setPosition(px(x),px(y)).setVisible(true).setAngle(0).setScale(a.k=id==='kid'?.75:1);a.dir=dir;a.mv=false;a.home=[x,y];if(id==='you')pl=a;return a;
   }
   function hit(x,y){
     for(const [dx,dy] of [[-5,-1],[5,-1],[-5,-5],[5,-5]]){const gx=Math.floor((x+dx)/T),gy=Math.floor((y+dy)/T);if(!grid[gy]||!grid[gy][gx])return true;}
@@ -171,7 +171,7 @@ const OFF=(()=>{
     async path(id,...ps){for(const p of ps)await api.walk(id,...p);},
     mark(ids,main=true){for(const k in marks){marks[k].im.destroy();marks[k].e.remove();delete marks[k];}
       ids.forEach(id=>{const e=document.createElement('i');e.className='arrow';ov().append(e);marks[id]={im:sc.add.image(0,0,'f_mark').setOrigin(.5,1).setDepth(9999),e,main};});},
-    talk(id){const a=A[id];if(!a||!a.s.visible||id.startsWith('ex'))return;sc.tweens.add({targets:a.s,scaleY:{from:1.12,to:1},scaleX:{from:.94,to:1},duration:160});},
+    talk(id){const a=A[id];if(!a||!a.s.visible||id.startsWith('ex'))return;sc.tweens.add({targets:a.s,scaleY:{from:1.12*a.k,to:a.k},scaleX:{from:.94*a.k,to:a.k},duration:160});},
     emote(id,txt,ms=1300){const e=document.createElement('b');e.className='emo';e.textContent=txt;ov().append(e);emos.push({id,e,t:sc.time.now+ms});},
     shake(n=.006,ms=220){sc.cameras.main.shake(ms,n);},
     burst(id,n=14){const a=A[id];if(!a)return;for(let i=0;i<n;i++){const f=sc.add.image(a.s.x,a.s.y-14,'f_feather').setDepth(9998).setScale(.7).setAngle(Math.random()*360);const an=Math.random()*6.28,d=20+Math.random()*50;
