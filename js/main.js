@@ -3,7 +3,7 @@ let G;
 const fresh=()=>({ph:0,s:{mo:60,bo:50,ma:50,yi:50,sa:100},ev:[],fe:0,ap:5,seen:[],d:{},judge:{},win:0,bonus:0,crack:0,fv:[],fh:0,tr:{},hp:{},bl:'',dirt:0});
 const SAVE={put(){try{localStorage.jj1=JSON.stringify(G);}catch(e){}},get(){try{return JSON.parse(localStorage.jj1||'null');}catch(e){return null;}},del(){try{localStorage.removeItem('jj1');}catch(e){}}};
 const KOFI='https://ko-fi.com/cash703856';
-function poster(){ // 標題圖：掛著金句的牆前，全員搶一支雞毛
+function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（刻意不點破）
   const c=document.createElement('canvas');const wall=()=>{
     const W=innerWidth,H=innerHeight,th=document.querySelector('#tt').offsetHeight,k=Math.max(2,Math.round(Math.min(W/270,(H-th)/115)));c.width=Math.ceil(W/k);c.height=Math.ceil(H/k);
     const g=c.getContext('2d'),w=c.width,b=Math.ceil((H-th)/k),R=(x,y,a,h,q)=>{g.fillStyle=q;g.fillRect(x,y,a,h);};g.imageSmoothingEnabled=false;
@@ -14,16 +14,15 @@ function poster(){ // 標題圖：掛著金句的牆前，全員搶一支雞毛
     // 人物：後排老闆、前排特助與你
     const P=(id,f,x,y,s=1,fl)=>{const im=ART.portrait(id,f);g.save();g.translate(Math.round(x),Math.round(y));if(fl)g.scale(-1,1);g.drawImage(im,-20*s,-40*s,40*s,40*s);g.restore();};
     if(b<100)g.fillStyle='#d8322a',g.fillRect(0,0,w,b-24);const u=Math.min(46,w/5.3);
-    P('man','s',m-u*1.15,b-24);P('bo','n',m,b-28);P('yi','a',m+u*1.15,b-24);
+    P('man','h',m-u*1.15,b-24);P('bo','h',m,b-28);P('yi','h',m+u*1.15,b-24);
     R(0,b-24,w,24,'#7a3b2a');R(0,b-24,w,2,'#a85a42');
-    P('gao','a',m-u*1.55,b+4,1.25);P('viv','a',m+u*1.55,b+4,1.25,true);P('you','d',m,b+2,1.1);
-    g.save();g.translate(m+u*.55,b-66);g.rotate(.5);g.drawImage(ART.furn('feather'),-16,-20,32,40);g.restore();
+    P('gao','h',m-u*1.55,b+4,1.25);P('viv','h',m+u*1.55,b+4,1.25,true);P('you','n',m,b+2,1.1);
     g.setTransform(1,0,0,1,0,0);
   };return [c,wall];
 }
 function title(){
   const t=$('#title'),sv=SAVE.get();t.hidden=false;UI.hud(false);UI.goal('');
-  t.innerHTML=`<div id="plq">教養，是讓別人舒服。</div><div id="tt"><div><h1>家教</h1><p>這間公司靠賣教養賺錢。老闆一家，是全公司最沒教養的人。</p></div><div class="row">${sv&&sv.ph?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">第一章：咖啡有點酸。約 15 分鐘，進度自動儲存。點人物或上方的名字，就會自動走過去說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
+  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="tt"><div><h1>幸福企業</h1><p>恭喜錄取。大家都很期待認識你。</p></div><div class="row">${sv&&sv.ph?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">第一章：咖啡有點酸。約 15 分鐘，進度自動儲存。點人物或上方的名字，就會自動走過去說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
   const [c,draw]=poster();t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
   const start=g=>{removeEventListener('resize',rs);SND.init();G=g;t.hidden=true;run();};
   $('#go').onclick=()=>start(fresh());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
