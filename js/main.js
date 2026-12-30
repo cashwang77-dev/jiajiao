@@ -1,7 +1,10 @@
 /* 啟動、存檔、標題 */
 let G;
-const fresh=()=>({ph:0,s:{mo:60,bo:50,ma:50,yi:50,sa:100},ev:[],fe:0,ap:5,seen:[],d:{},judge:{},win:0,bonus:0,crack:0,fv:[],fh:0,tr:{},hp:{},bl:'',dirt:0});
+const fresh=()=>({ch:1,name:'',tk:3,post:{},c1:null,ph:0,s:{mo:60,bo:50,ma:50,yi:50,sa:100},ev:[],fe:0,ap:5,seen:[],d:{},judge:{},win:0,bonus:0,crack:0,fv:[],fh:0,tr:{},hp:{},bl:'',dirt:0});
 const SAVE={put(){try{localStorage.jj1=JSON.stringify(G);}catch(e){}},get(){try{return JSON.parse(localStorage.jj1||'null');}catch(e){return null;}},del(){try{localStorage.removeItem('jj1');}catch(e){}}};
+// 第一章做過的事，帶進第二章；沒玩過第一章也能直接開始
+const CARRY={put(){try{localStorage.jj_c1=JSON.stringify({name:G.name,s:G.s,d:G.d,dirt:G.dirt,fh:G.fh,bl:G.bl,fe:G.fe,win:G.win});}catch(e){}},get(){try{return JSON.parse(localStorage.jj_c1||'null');}catch(e){return null;}}};
+const fresh2=()=>{const c=CARRY.get(),g={...fresh(),ch:2,c1:c};if(c){g.name=c.name;g.s={...g.s,...c.s,sa:Math.max(60,c.s.sa)};}return g;};
 const KOFI='https://ko-fi.com/cash703856';
 function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（刻意不點破）
   const c=document.createElement('canvas');const wall=()=>{
@@ -22,10 +25,17 @@ function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（�
 }
 function title(){
   const t=$('#title'),sv=SAVE.get();t.hidden=false;UI.hud(false);UI.goal('');
-  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="tt"><div><h1>幸福企業</h1><p>恭喜錄取。大家都很期待認識你。</p></div><div class="row">${sv&&sv.ph?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">第一章：咖啡有點酸。約 15 分鐘，進度自動儲存。點畫面就會走過去，點人物可以說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
+  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="tt"><div><h1>幸福企業</h1><p>恭喜錄取。大家都很期待認識你。</p></div><div class="row">${sv&&(sv.ph||sv.ch===2)?'<button class="big" id="go2">繼續上班</button><button class="big b2" style="outline:2px solid #fff" id="go">重新報到</button>':'<button class="big" id="go">第一天報到</button>'}<button class="big b2" style="outline:2px solid #fff" id="c2">第二章</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">共兩章，每章約 15 分鐘，進度自動儲存。第二章會記得你在第一章做過的事。點畫面就會走過去，點人物可以說話；也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
   const [c,draw]=poster();t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
   const start=g=>{removeEventListener('resize',rs);SND.init();G=g;t.hidden=true;run();};
-  $('#go').onclick=()=>start(fresh());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
+  $('#go').onclick=()=>start(fresh());$('#c2').onclick=()=>start(fresh2());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
 }
-async function run(){UI.hud(true);const st=e=>window.GSTAT&&GSTAT(e);st('start');while(G.ph<PH.length){if(G.ph>=6)st('first');if(G.ph===PH.length-1)st('clear');SAVE.put();await PH[G.ph]();await crackCheck();G.ph++;}SAVE.del();title();}
+async function run(){
+  UI.hud(true);const st=e=>window.GSTAT&&GSTAT(e);st('start');
+  for(;;){const L=G.ch===2?PH2:PH;CAST.you.name=G.name&&G.name!=='新來的'?G.name:'你';let r;
+    while(G.ph<L.length){ // first／clear 只計第一章，和舊資料才能比較
+      if(G.ch===1){if(G.ph>=6)st('first');if(G.ph===L.length-1){st('clear');CARRY.put();}}
+      SAVE.put();r=await L[G.ph]();await crackCheck();G.ph++;}
+    SAVE.del();if(r!=='next')break;G=fresh2();UI.stats();}
+  title();}
 OFF.boot();title();

@@ -25,7 +25,7 @@ const FURN=[ // 物件, 中心x(格), 底y(格)
 const EXTRA=[[2.3,19],[7.5,19],[14.6,19],[32,18.9],[42,17.4],[2.4,29],[5.6,31],[8.8,29],[26,29],[28.5,31],[33,31.2],[36.2,29],[36.6,31.2],[41.6,31.2],[11.3,19]];
 
 const OFF=(()=>{
-  let sc,pl,grid,solids=[],A={},marks={},free=false,ready,readyP=new Promise(r=>ready=r),keys,joy={x:0,y:0},near=null,machine,vin,emos=[],signs=[],dlgH=0,focusT=null,route=null;
+  let props=[],sc,pl,grid,solids=[],A={},marks={},free=false,ready,readyP=new Promise(r=>ready=r),keys,joy={x:0,y:0},near=null,machine,vin,emos=[],signs=[],dlgH=0,focusT=null,route=null;
   const ov=()=>document.getElementById('ov');
   const px=v=>v*T;
   class S extends Phaser.Scene{
@@ -156,7 +156,9 @@ const OFF=(()=>{
     readyP,A,joy,
     boot(){new Phaser.Game({type:Phaser.AUTO,parent:'game',pixelArt:true,backgroundColor:'#1c1420',scale:{mode:Phaser.Scale.RESIZE,width:'100%',height:'100%'},input:{keyboard:{capture:[]}},scene:S,banner:false,audio:{noAudio:true}});return readyP;},
     /* cast({man:[x,y,dir]}) 換場：沒列到的主要角色全部退場 */
-    cast(o){for(const id in A)if(!id.startsWith('ex')&&!(id in o))A[id].s.setVisible(false);for(const id in o)actor(id,...o[id]);},
+    // 臨時道具，換場時自動收掉
+    prop(k,x,y,d){const im=sc.add.image(Math.round(px(x)),Math.round(px(y)),'f_'+k).setOrigin(.5,1).setDepth(d??px(y));props.push(im);sc.tweens.add({targets:im,y:{from:im.y-14,to:im.y},alpha:{from:0,to:1},duration:260,ease:'Bounce.easeOut'});return im;},
+    cast(o){props.forEach(p=>p.destroy());props=[];for(const id in A)if(!id.startsWith('ex')&&!(id in o))A[id].s.setVisible(false);for(const id in o)actor(id,...o[id]);},
     add(id,...p){actor(id,...p);},hide(id){if(A[id])A[id].s.setVisible(false);},
     look,follow,zoomOf:()=>Z,
     going:()=>!!route,

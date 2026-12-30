@@ -1,7 +1,7 @@
 /* 介面：對話、選項、數值、面板 */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const FACEBG={man:'#e79ab0',yi:'#c9b8e8',bo:'#d9bd8c',gao:'#8f9ad0',viv:'#8fd8c2',you:'#ffc93c',jiang:'#9cc4dd',qiu:'#a9bbe0',ye:'#ffe08a',wei:'#c7cfb4',fang:'#ffb37a'};
+const FACEBG={man:'#e79ab0',yi:'#c9b8e8',bo:'#d9bd8c',gao:'#8f9ad0',viv:'#8fd8c2',mom:'#f3d9b8',you:'#ffc93c',jiang:'#9cc4dd',qiu:'#a9bbe0',ye:'#ffe08a',wei:'#c7cfb4',fang:'#ffb37a'};
 const STATS=[['mo','士氣','#ffc93c'],['bo','爸爸','#d9bd8c'],['ma','媽媽','#f07b9c'],['yi','女兒','#b79af0'],['sa','理智','#46c7a2']];
 const wait=ms=>new Promise(r=>setTimeout(r,UI.fast()?Math.min(ms,60):ms));
 const UI=(()=>{
@@ -74,7 +74,7 @@ const UI=(()=>{
     // 趁他不注意：對方沒在看時按住，轉頭前放開
     stealth(who,h,tip){return new Promise(r=>{const p=api.open(`<h2>${h}</h2><p>${tip}</p><img src="${ART.face(who,'n')}" alt=""><div class="ln eye"></div><div class="bar">進度<i><u></u></i></div><button class="big hold">按住動手</button>`,'lau');
       const im=p.querySelector('img'),ln=p.querySelector('.ln'),u=p.querySelector('u'),b=p.querySelector('.hold');let hold=false,g=0,ph=0,left=1.6,last=performance.now(),run=true;
-      const show=()=>{ln.textContent=['他沒在看','他好像要轉頭了……','他在看你！放手！'][ph].replace(/他/g,who==='viv'?'她':'他');ln.dataset.p=ph;im.src=ART.face(who,['n','d','a'][ph]);};show();
+      const show=()=>{ln.textContent=['他沒在看','他好像要轉頭了……','他在看你！放手！'][ph].replace(/他/g,['viv','yi','man','qiu','ye','ai','du'].includes(who)?'她':'他');ln.dataset.p=ph;im.src=ART.face(who,['n','d','a'][ph]);};show();
       const dn=e=>{if(e.type==='keydown'&&e.key!==' ')return;e.preventDefault();hold=true;b.classList.add('on');},upf=e=>{if(e.type==='keyup'&&e.key!==' ')return;hold=false;b.classList.remove('on');};
       b.addEventListener('pointerdown',dn);addEventListener('pointerup',upf);addEventListener('pointercancel',upf);addEventListener('keydown',dn);addEventListener('keyup',upf);
       const end=w=>{run=false;removeEventListener('pointerup',upf);removeEventListener('pointercancel',upf);removeEventListener('keydown',dn);removeEventListener('keyup',upf);w?SND.ok():SND.bad();api.shut();r(w);};
@@ -91,6 +91,8 @@ const UI=(()=>{
     // 拼句子：每欄選一段，回傳 {i:[..], t:整句}
     combo(h,tip,cols){return new Promise(r=>{const v=[];const draw=()=>{const p=api.open(`<h2>${h}</h2><p>${tip}</p><div class="quote"><span>${cols.map((c,i)=>v[i]===undefined?'＿＿＿':esc(c[v[i]])).join('')}</span></div><div class="combo">${cols.map((c,i)=>`<div>${c.map((t,j)=>`<button class="ev${v[i]===j?' hint':''}" data-c="${i}" data-j="${j}">${esc(t)}</button>`).join('')}</div>`).join('')}</div><div class="row"><button class="big" id="x" ${cols.some((_,i)=>v[i]===undefined)?'disabled':''}>就說這句</button></div>`);
       p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{v[+b.dataset.c]=+b.dataset.j;SND.tick();draw();});p.querySelector('#x').onclick=()=>{api.shut();r({i:[...v],t:cols.map((c,i)=>c[v[i]]).join('')});};};draw();});},
+    // 填名字：最多 8 個字，留白回傳空字串
+    name(){return new Promise(r=>{const p=api.open(`<h2>家人資料卡</h2><p>請用正楷填寫。寫錯沒關係，反正不會有人叫。</p><div class="card"><img src="${ART.face('you','n')}" alt=""><label>姓名<input id="nm" maxlength="8" autocomplete="off" enterkeyhint="done" placeholder="你的名字"></label></div><div class="row"><button class="big" id="x">填好了</button></div>`);const i=p.querySelector('#nm'),go=()=>{const v=i.value.trim();i.blur();SND.ok();api.shut();r(v);};p.querySelector('#x').onclick=go;i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing)go();});i.focus();});},
     /* 憋笑：按住忍笑，氣會用完 */
     laugh(lines){return new Promise(r=>{
       const p=api.open(`<h2>憋笑</h2><p>笑意快滿了就按住，氣快沒了就放開。撐十秒就過關（也可用空白鍵）。</p><img src="${ART.face('you','n')}" alt=""><div class="ln"></div><div class="bar">笑意<i><u></u></i></div><div class="bar air">氣<i><u></u></i></div><button class="big hold">開始</button>`,'lau');

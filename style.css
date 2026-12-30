@@ -131,3 +131,16 @@ summary{cursor:pointer;font-weight:700;padding:6px 0}
 @media(max-height:520px){.lau:not(:has(img))>*{grid-column:1/-1}.tm{margin:6px 0}.combo{margin:6px 0;gap:6px}.combo>div{gap:6px}.combo .ev{min-height:42px;padding:5px 8px}.combo~.row{margin-top:6px}.pn:has(.combo) .quote{margin:4px 0;padding:4px 12px;font-size:19px}}
 details{margin-bottom:14px}
 @media(max-width:640px){#floats{top:215px}}
+/* 家人資料卡、抽籤、成果日報 */
+.card{display:flex;gap:18px;align-items:center;background:#f1edf3;border:3px solid var(--ink);padding:16px}.card img{width:112px;height:112px;background:var(--yel);flex:none}
+.card label{flex:1;font-weight:700;font-size:16px}.card input{display:block;width:100%;margin-top:6px;font:inherit;font-size:24px;font-weight:700;color:var(--ink);padding:8px 12px;border:3px solid var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
+.card input:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.lots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lots button{min-height:150px;background:var(--plum);color:#fff;font-weight:900;font-size:22px;border:4px solid var(--ink);animation:drop .35s backwards}
+.lots button:nth-child(2){animation-delay:.1s}.lots button:nth-child(3){animation-delay:.2s}.lots button:hover{background:var(--red)}
+.lots button.up{background:#fff;color:var(--ink);animation:flip .35s}@keyframes flip{from{transform:scaleX(0)}}
+.rp{padding:12px 14px;background:#f1edf3;border-left:8px solid var(--jade);animation:drop .35s backwards}.rp.no{border-color:var(--red)}.rp b{display:block;font-size:17px}.rp span{font-size:15px}
+.rp:nth-child(2){animation-delay:.1s}.rp:nth-child(3){animation-delay:.2s}.rp:nth-child(4){animation-delay:.3s}.rp:nth-child(5){animation-delay:.4s}.rp:nth-child(6){animation-delay:.5s}
+@media(max-height:520px){.lots button{min-height:90px}.card img{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){.lots button,.lots button.up,.rp{animation:none}}
+
+@media (min-width:900px){.rps{grid-template-columns:repeat(3,1fr)!important}}
