@@ -177,6 +177,7 @@ const OFF=(()=>{
     machine(v){machine.setTexture(v?'f_coffee':'f_counter');vin.setVisible(v);},
     stools(n){sc.stools.forEach((s,i)=>s.setVisible(i<n));},
     fade(on){return UI.fade(on);},
+    roomOf(id){const[x,y]=A[id].home,r=ROOMS.find(r=>x>=r[1]&&x<r[2]+1&&y>=r[3]-1&&y<=r[4]+1.2);return r?r[0]:'走廊';},
     roomAt(){if(!pl)return'';const x=pl.s.x/T,y=pl.s.y/T;const r=ROOMS.find(r=>x>=r[1]&&x<r[2]+1&&y>=r[3]-1&&y<=r[4]+1.2);return r?r[0]:'走廊';},
     tp(x,y){pl.s.setPosition(px(x),px(y));}
   };

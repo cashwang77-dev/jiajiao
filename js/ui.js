@@ -52,9 +52,9 @@ const UI=(()=>{
     stats(ch={}){$('#stats').innerHTML=STATS.map(([k,n,c])=>`<div class="st${ch[k]<0?' hit':''}" style="--c:${c}">${n}<b>${G.s[k]}</b><i><u style="width:${G.s[k]}%"></u></i></div>`).join('');$('#bn').textContent=G.ev.length;},
     float(t,c=''){const b=document.createElement('b');b.className=c;b.textContent=t;$('#floats').append(b);setTimeout(()=>b.remove(),c==='got'?3000:2100);},
     clock(t){$('#clock').textContent=t;$('#clock').hidden=!t;},
-    goal(t,ids=[],done=''){const g=$('#goal');g.hidden=!t;g.textContent=t||'';if(!ids.length)return;
-      const w=document.createElement('div');w.className='go';const add=(n,c,f)=>{const b=document.createElement('button');b.textContent=n;b.className=c;b.onclick=()=>{b.blur();if(OFF.isFree()&&panel.hidden){SND.tick();f();}};w.append(b);};
-      ids.forEach(id=>add((ids.length===1?'走過去找':'')+(id==='machine'?'咖啡機':CAST[id].name),'',()=>OFF.goto(id)));if(done)add(done,'done',()=>api.onAct&&api.onAct('done'));g.append(w);},
+    // 只寫文字：多個對象時列出人在哪裡，不放按鈕（要自己走過去）
+    goal(t,ids=[]){const g=$('#goal');g.hidden=!t;g.textContent=t||'';if(ids.length<2)return;
+      const w=document.createElement('div');w.className='go';w.textContent=ids.map(id=>id==='machine'?'咖啡機（茶水間）':`${CAST[id].name}（${OFF.roomOf(id)}）`).join('、');g.append(w);},
     near(id){const a=$('#act'),show=!!id&&OFF.isFree()&&dlg.hidden&&panel.hidden;a.hidden=!show;if(show){const t=(id==='machine'?'查看':'和'+(CAST[id].name)+'說話')+(touch?'':'（E）');if(a.textContent!==t)a.textContent=t;}st.hidden=!(touch&&OFF.isFree()&&panel.hidden);},
     open(html,cls=''){panel.innerHTML=`<div class="pn ${cls}">${html}</div>`;panel.hidden=false;panel.scrollTop=0;return panel.firstChild;},
     shut(){panel.hidden=true;panel.innerHTML='';},

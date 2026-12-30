@@ -181,7 +181,7 @@ async()=>{
   const AFTER={gao:['「又是你？本席很忙，正在忙著看起來很忙。」'],viv:['「還有事嗎？沒事的話，你可以去別的地方沒事。」'],jiang:['「剩下的不能講。等我退休那天，用全棟廣播講。」'],qiu:['「我只給一次。第二次要收諮詢費，照策略長的行情，一句廢話八千。」'],ye:['「我什麼都沒給你喔。監視器那段，我也洗掉了。」'],wei:['「剛才那些話，你就當作是沈老師說的。大家都這樣當，當很多年了。」'],yi:['「怎麼還是你？公司就派不出更貴的人來浪費我時間？」'],machine:['醋味還在。這層樓難得有東西，酸得這麼光明正大。']};
   while(G.ap>0){
     const left=Object.keys(SPOT).filter(k=>!G.seen.includes(k)&&(k!=='yi'||tm()>=652));
-    const id=await roam(`中午前還能跑 ${G.ap} 個地方。想找誰，點名字就會走過去`,left,false);
+    const id=await roam(`中午前還能跑 ${G.ap} 個地方。頭上有箭頭的人，都可以談`,left,false);
     if(!left.includes(id)){await chat(id,AFTER);continue;}
     if(id!=='machine')OFF.face(id,facing(id));
     const p=OFF.A.you.s;OFF.look(p.x/16,p.y/16,250);

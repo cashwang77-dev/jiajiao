@@ -116,10 +116,8 @@ button.ev:hover,button.ev:focus-visible{background:var(--yel)}.ev b{display:bloc
 .pay .net{border:0;font-size:20px;font-weight:700;color:#c9251f}
 .pay small{display:block}
 
-/* 點名字自動走路、線索與提示 */
-#goal .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-#goal .go button{min-height:40px;padding:4px 12px;font-size:15px;font-weight:700;background:#ffc93c;color:var(--ink);border:2px solid var(--ink);cursor:pointer}
-#goal .go .done{background:var(--red);color:#fff}
+/* 目標清單、線索與提示 */
+#goal .go{margin-top:3px;font-size:14px;font-weight:400}
 .ev.hint{outline:4px solid #ffc93c;outline-offset:2px}
 /* 小遊戲 */
 .tm{position:relative;height:44px;margin:14px 0;background:#fff;border:3px solid var(--ink)}
