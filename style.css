@@ -202,3 +202,15 @@ body:has(#title:not([hidden])) #panel{z-index:50}
 @media(max-width:640px){#tt .row{width:100%}#tt .go{width:100%}#tt .ln2,#tt .b3{flex:1 1 auto;padding:11px 12px;font-size:17px}.chp>div{grid-template-columns:minmax(0,1fr) auto}.chp>div>b{grid-column:1}.chp>div>span{grid-column:1;grid-row:2}.chp .big{grid-column:2;grid-row:1/3}}
 @media(max-height:520px){#say{font-size:15px;padding:3px 12px}#tt .go{min-height:52px;padding:8px 32px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){#say.in{animation:none}}
+
+/* 3D 版 */
+.d3 #title{background:none}.d3 #face,.d3 .quote img,.d3 .chp img,.d3 .rv img,.d3 .card img,.d3 .pn img{image-rendering:auto}.d3 #face,.d3 .pn img{object-fit:cover}
+.d3 #game{background:#2b2338}.d3 .sign{border-radius:3px;box-shadow:0 2px 6px #0006}
+#film{position:fixed;inset:0;z-index:30;cursor:pointer;background:linear-gradient(#000 0 11vh,transparent 11vh 89vh,#000 89vh)}
+#film p{position:absolute;left:0;right:0;bottom:16vh;margin:0;text-align:center;color:#fff;font-size:clamp(24px,4.2vw,44px);font-weight:900;letter-spacing:.1em;text-shadow:0 2px 14px #000c,0 0 3px #000;padding:0 16px}
+#film p.in{animation:capin .5s both}@keyframes capin{from{opacity:0;transform:translateY(14px)}}
+#film button{position:absolute;right:18px;bottom:calc(5.5vh - 22px);min-height:44px;padding:6px 18px;font:inherit;font-weight:700;color:#fff;background:none;border:2px solid #fff8;border-radius:4px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#film p.in{animation:none}}
+
+#clock:empty{display:none}
+@media(min-width:760px) and (min-aspect-ratio:1/1){.d3 #say{left:78%}}

@@ -36,6 +36,8 @@ function poster(){ // 標題圖：掛著金句的牆前，全員微笑合照（�
     g.setTransform(1,0,0,1,0,0);
   };return [c,wall];
 }
+// 3D 版：合照由 OFF.title 拍，這裡只排對白框
+function poster3(){$('#plq').hidden=true;const e=$('#say'),b=innerHeight-$('#tt').offsetHeight;e.hidden=false;const h=e.offsetHeight;e.hidden=b<h+150;e.style.top=Math.round(Math.min(b*.05,40)+8)+'px';}
 const CHN=[['第一章','咖啡有點酸'],['第二章','我在國外都這樣做'],['第三章','選邊站'],['第四章','爸，你根本不懂'],['第五章','那我們現在，要捧誰？'],['最終章','最後一堂課']];
 const SAYS=[['man','把這裡當自己家。碗自己洗。'],['gao','夫人說得好！臣這就去洗！'],['viv','很棒耶。我剛剛也是這樣想的。'],['yi','誰在拍？我這邊不上相，重來。'],['bo','大家笑得很好。……今天是什麼日子？']];
 // 結局收集：名字、頭像。看過的存在這台裝置
@@ -63,12 +65,12 @@ function title(){
   const t=$('#title'),sv=SAVE.get();t.hidden=false;UI.hud(false);UI.goal('');
   const on=sv&&(sv.ph||sv.ch>1);
   t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="say" aria-hidden="true"><b></b><span></span></div><div id="tt"><div><h1>幸福企業</h1><p>${on?`${CHN[sv.ch-1][0]}「${CHN[sv.ch-1][1]}」，你的位子還留著。`:'恭喜錄取。大家都很期待認識你。'}</p></div><div class="row"><button class="big go" id="${on?'go2':'go'}">${on?'繼續上班':'第一天報到'}</button><button class="big ln2" id="bCh">章節與結局　${ENDS.sum()}／36</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">免費玩到結局，全劇六章，每章約 15 分鐘，進度自動儲存。點畫面走路，點人物說話，也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
-  const [c,draw]=poster();t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
-  let gone;const start=g=>{if(gone)return;gone=1;SND.init();const b=$('#go2')||$('#go');b.disabled=true;b.textContent='辦公室開門中……';OFF.readyP.then(()=>{removeEventListener('resize',rs);G=g;t.hidden=true;run();});}; // 場景還沒建好就開演會卡住，先等
+  const D3=OFF.is3d,[c,draw]=D3?[null,poster3]:poster();if(D3)OFF.title(true);else t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
+  let gone;const start=g=>{if(gone)return;gone=1;SND.init();const b=$('#go2')||$('#go');b.disabled=true;b.textContent='辦公室開門中……';OFF.readyP.then(()=>{removeEventListener('resize',rs);G=g;t.hidden=true;if(D3){OFF.title(false);if(g.ch===1&&!g.ph&&!g.name)return OFF.intro().then(run);}run();});}; // 場景還沒建好就開演會卡住，先等
   if($('#go'))$('#go').onclick=()=>start(fresh());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
   $('#bCh').onclick=()=>chapters(on?sv:null,n=>start([fresh,fresh2,fresh3,fresh4,fresh5,fresh6][n-1]()));
   // 合照上的人輪流說一句
-  const say=$('#say');let i=0;const talk=()=>{if(!say.isConnected||t.hidden)return clearInterval(tm);const [id,x]=SAYS[i++%SAYS.length];say.children[0].textContent=CAST[id].name;say.children[1].textContent=x;say.classList.remove('in');void say.offsetWidth;say.classList.add('in');};
+  const say=$('#say');let i=0;const talk=()=>{if(!say.isConnected||t.hidden)return clearInterval(tm);const [id,x]=SAYS[i++%SAYS.length];say.children[0].textContent=CAST[id].name;say.children[1].textContent=x;say.classList.remove('in');void say.offsetWidth;say.classList.add('in');if(D3)OFF.tick(id,2.2);};
   const tm=setInterval(talk,3600);talk();
 }
 async function run(){

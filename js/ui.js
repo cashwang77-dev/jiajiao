@@ -37,7 +37,7 @@ const UI=(()=>{
     async say(id,t,f='n'){
       opts.innerHTML='';dlg.hidden=false;$('#next').hidden=true;dlg.classList.toggle('nar',!id);
       if(id){const c=CAST[id];$('#who').innerHTML=`${esc(c.name)}<small>${esc(c.role)}</small>`;const im=$('#face');im.src=ART.face(id,f);im.alt=c.name;im.style.setProperty('--bg',FACEBG[id]||'#cfd3de');im.classList.remove('sh');if(f==='a'||f==='o'){void im.offsetWidth;im.classList.add('sh');}
-        OFF.talk(id);if(f==='o')OFF.emote(id,'！');if(f==='a')OFF.emote(id,'＃');if(f==='d')OFF.emote(id,'……');}
+        OFF.talk(id,f,t);if(f==='o')OFF.emote(id,'！');if(f==='a')OFF.emote(id,'＃');if(f==='d')OFF.emote(id,'……');}
       await type(id,t);const nx=$('#next'),f1=G.ph===0&&!G.tip;nx.classList.toggle('first',f1);nx.textContent=f1?'點一下繼續 ▼':'▼';G.tip=1;nx.hidden=false;
       await(fast?wait(60):new Promise(r=>adv=r));
     },
