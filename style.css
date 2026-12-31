@@ -214,3 +214,12 @@ body:has(#title:not([hidden])) #panel{z-index:50}
 
 #clock:empty{display:none}
 @media(min-width:760px) and (min-aspect-ratio:1/1){.d3 #say{left:78%}}
+
+/* 標題：選 3D 或像素 */
+#tt .vw{flex:1 1 100%;display:flex;gap:0;outline:2px solid #fff;outline-offset:-2px}
+#tt .vw button{flex:1;min-height:48px;padding:5px 14px;border:0;background:none;color:#fff;font:inherit;font-size:18px;font-weight:700;line-height:1.25;cursor:pointer}
+#tt .vw small{display:block;font-size:13px;font-weight:400;opacity:.85}#tt .vw button:hover{background:#3a2c44}#tt .vw button[aria-pressed=true]{background:#fff;color:var(--ink)}#tt .vw button:disabled{opacity:.6;cursor:default}
+#tt .vw button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-height:520px){#tt .vw button{min-height:40px;padding:2px 12px;font-size:16px}#tt .vw small{display:inline;margin-left:8px}}
+@media(min-width:900px){#tt .row{width:590px}#tt .row .go{flex:1 1 auto}}
+@media(max-height:520px) and (min-width:760px){#tt .row{width:500px}#tt .row .go{flex:1 1 auto;padding:8px 14px}#tt .ln2,#tt .b3{padding:8px 12px;font-size:16px}}
