@@ -52,7 +52,7 @@ const UI=(()=>{
     hud(v){$('#hud').hidden=!v;if(v)api.stats();},
     stats(ch={}){$('#stats').innerHTML=STATS.map(([k,n,c])=>`<div class="st${ch[k]<0?' hit':''}" style="--c:${c}">${n}<b>${G.s[k]}</b><i><u style="width:${G.s[k]}%"></u></i></div>`).join('');$('#bn').textContent=G.ev.length;},
     float(t,c=''){const b=document.createElement('b');b.className=c;b.textContent=t;$('#floats').append(b);setTimeout(()=>b.remove(),c==='got'?3000:2100);},
-    clock(t){$('#clock').textContent=t;$('#clock').hidden=!t;},
+    clock(t){const e=$('#clock'),m=/^(\d\d):(\d\d)$/.exec(t),n=m?1110-m[1]*60-m[2]:0;e.textContent=t;e.hidden=!t;/* 第一天：底線越長，越接近下班 */e.classList.toggle('dy',!!m);if(m){e.style.setProperty('--d',Math.max(0,Math.min(100,100-n/6))+'%');const s=document.createElement('small');s.textContent=n>0?`離下班 ${n/60|0} 小時${n%60?` ${n%60} 分`:''}`:'下班';e.append(s);}},
     // 只寫文字：多個對象時列出人在哪裡，不放按鈕（要自己走過去）
     goal(t,ids=[]){const g=$('#goal');g.hidden=!t;g.textContent=t||'';if(ids.length<2)return;
       const w=document.createElement('div');w.className='go';w.textContent=ids.map(id=>id==='machine'?'咖啡機（茶水間）':`${CAST[id].name}（${OFF.roomOf(id)}）`).join('、');g.append(w);},

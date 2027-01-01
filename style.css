@@ -260,3 +260,11 @@ body:has(#title:not([hidden])) #panel{z-index:50}
 .qo span,.qt,.qc{text-wrap:pretty}@media(max-height:520px){.qf{width:min(330px,100%);margin-top:8px}.qz h2{margin:6px 0 2px}}
 @media(prefers-reduced-motion:reduce){.qz,.qm{animation:none}.qp img{transition:none}}
 #quiz .qr h2,#quiz .qr p{text-wrap:balance}
+/* ── v21：開場面試、離下班進度 ── */
+.qh [data-a=skip]{margin-left:10px;min-height:44px;margin-block:-10px;padding:0 6px;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;background:none;border:0;color:#5b4e62;text-decoration:underline;cursor:pointer}.qh span{align-items:center}
+.hire .qm{left:auto;right:0;bottom:-6px;transform:rotate(-4deg);font-size:20px}.hire .qs{min-height:200px;padding-bottom:34px}.qo .p{background:#ffe9a8}
+.qm.ok{left:auto;right:14px;top:54px;bottom:auto;font-size:44px;padding:0 20px}.hire .qz{position:relative}.of{display:grid;grid-template-columns:6em minmax(0,1fr);margin:16px 0 0;font-size:20px;line-height:1.5}.of dt,.of dd{margin:0;padding:9px 0;border-bottom:2px solid #ddd5c8}.of dt{color:#5b4e62;font-size:17px}.of dd{font-weight:800}.of ul{margin:0;padding:0;list-style:none}.of sup{color:#c9251f}
+.fn{font-size:15px;color:#5b4e62;margin-top:10px!important}.hw{text-align:center}
+#clock.dy{background:linear-gradient(#c9251f,#c9251f) 0 100%/var(--d) 5px no-repeat,var(--yel);transition:background-size .8s}#clock small{font-size:13px;font-weight:700}
+@media(max-width:560px){.hire .qs{min-height:206px}.hire .qm{top:auto;right:0;left:auto;bottom:0;font-size:18px}.hire .qm.ok{top:52px;bottom:auto;font-size:36px}}
+@media(max-height:520px){.of{grid-template-columns:5em 1fr 5em 1fr;font-size:17px}.of dt,.of dd{padding:5px 0}.hire .qs{min-height:126px}.hire .qm{bottom:2px}.hire .qm.ok{top:-4px;right:150px;bottom:auto;font-size:28px}}

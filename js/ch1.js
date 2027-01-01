@@ -116,6 +116,7 @@ async()=>{
   UI.close();
   await OFF.path('man',[24,18.4],[24,12]);OFF.hide('man');
   await nar('夫人走了。高正宇對著空氣又鞠了十秒的躬，才翻開小冊子，寫了整整一頁。');OFF.face('gao','l');OFF.emote('gao','！');await nar('他直起腰，骨頭一節一節地響。等他轉過來看你，已經高了十公分。');await gao('跪安。……本席是說你。夫人剛才看了本席一眼，這一眼，今天都歸本席用。','a');
+  const w=(G.d.iv||[])[1];if(w!==undefined)await gao(['面試那杯洗筆水，你喝完還說甜。本席記下了，這叫可造之材。','面試那杯水，你說沒有味道。本席後來親自喝了一杯，甜的。','面試那杯水，你讓給本席。本席喝了，牙齒黑了三天。這筆帳，記著。'][w],w===2?'a':'s');
   OFF.face('gao','l');
   await gao('先看看你的腰。在這裡，腰比學歷重要。','s');
   const bw=await UI.bow([['走廊遇到同事',15,'剛好。再低，就太給他面子了。'],['遇到夫人',60,'很好。她喜歡看後腦勺，不會頂嘴。'],['遇到夫人的車',90,'車上沒有人。你沒問，很好。']]);G.d.bw=bw?1:0;STEP(4,2);if(bw)STEP(4,12);
@@ -135,11 +136,17 @@ async()=>{
   OFF.face('gao','d');OFF.face('viv','d');
   await gao('（對你）站低一點。本席在這間公司，一人之下，萬人之上。','s');await you('公司只有五十個人。','n');await gao('另外九千九百五十個，是還沒打聽到本席的名號。','s');await viv('我也是一人之下呀。而且我上面那個還沒起床，所以中午以前，我上面沒有人喔。','j');
   await nar('門口有一位同仁，拿著請假單，站了二十分鐘。');await gao('夫人今早嘆了一口氣。本席判讀，是嫌人太少。假，不准。','s');await you('夫人說的？','o');await gao('夫人呼的。','a');await viv('策略長也不准喔。她還沒起床，可是她沒有說好呀。','j');await nar('請假單上寫著：母親開刀。高正宇在旁邊批了「矯情」，蓋的是他自己刻的章。');await viv('開刀會全身麻醉呀。你有沒有去，她又不知道。','j');OFF.shake(.004,160);OFF.emote('gao','！');OFF.emote('viv','！');await nar('電話響了。兩個人同時立正，對著話筒九十度鞠躬，說了四次「是」。是打錯的。');await gao('新來的，中午前辦好。成了，是夫人英明、本席督導；敗了，史書會留你的全名。','s');
+  await gao('令箭來了，接好。掉在地上，算你抗命。','a');UI.close();
+  OFF.burst('you',10);await wait(400);
+  const gb=await UI.grab(ORD,['梅子籽','免洗筷','離職單']);STEP(4,3);if(gb>3){STEP(4,13);await gao('四道全接住了？上一位是用臉接的。','o');st({mo:5});}else await gao(`接住 ${gb} 道。剩下的，用額頭蓋了收件章。`,'s');UI.close();
+  await new Promise(r=>{const p=UI.open(`<h2>四道令箭，砸在你桌上</h2><p>有些真的來自老闆，有些只是雞毛。先記住內容，再去查。</p><div class="cards">${ORD.map(o=>`<div class="ord"><img src="${ART.img('feather')}" alt=""><b>令箭 ${o.k}</b><p>${o.t}</p><small>${o.by}</small></div>`).join('')}</div><div class="row"><button class="big" id="x">收下，出去查</button></div>`);p.querySelector('#x').onclick=()=>{UI.shut();r();};});
+  OFF.face('viv','d');
   await viv('別緊張，把這裡當自己家。你在家也是沒人問你吃飽沒，對吧？','j');
   await you('我家人很關心我。','d');
   await viv('那就好。對了，冰箱那個便當是你的吧？我幫你吃掉了。你媽媽煮得有點鹹，我剛剛打電話跟她反映過了。','j');
   await you('……妳打給我媽？','o');
-  await viv('緊急聯絡人不就是這樣用的嗎？我很急著想認識她呀。她一直跟我道歉，好可愛喔，我都捨不得掛。','j');
+  const iv=G.d.iv||[];
+  await viv((iv[0]===0?'你面試的時候說，她會等你吃晚飯。我就請她以後不用等了。':iv[0]===1?'你面試的時候說她會送便當，我等了一個早上呢。':'緊急聯絡人不就是這樣用的嗎？我很急著想認識她呀。')+'她一直跟我道歉，好可愛喔，我都捨不得掛。','j');
   await you('……她昨天晚上滷了一整晚。','d');
   await viv('難怪。滷蛋我有留一口給你，在垃圾桶最上面，還是溫的。','j');
   await viv('她還問我，你在公司有沒有交到朋友。我說有呀，我。她就哭了，說終於。','j');
@@ -152,11 +159,8 @@ async()=>{
   const v=await UI.ask('她笑得很真誠。手機蓋在桌上，邊緣亮著一顆小紅點。',[['「他有點煩。」','說實話，舒服一下'],['「高特助人很好。」','裝傻'],['「我想先聽妳說。」','反過來套她的話']]);G.d.V=v;
   if(v===0){await viv('我懂，我懂。你再說一次，靠近桌子一點，我耳朵不好。','j');st({sa:5});}
   if(v===1){await viv('好會裝喔。那我就跟他說，你講這句的時候，翻了白眼。','j');await you('我沒有翻。');await viv('現在沒有。等他來罵你的時候，你就會翻了。','j');st({sa:-5});}
-  if(v===2){await viv('他喔，就是夫人養的……（看了一眼手機）哎呀，這支怎麼在錄音。','o');await you('沒關係，我這支也是。','s');await viv('……你面試的時候，不是說自己很單純嗎？','d');st({sa:5});}
-  await gao('閒話休提。令箭來了，接好。掉在地上，算你抗命。','a');UI.close();
-  OFF.burst('you',10);await wait(400);
-  const gb=await UI.grab(ORD,['梅子籽','免洗筷','離職單']);STEP(4,3);if(gb>3){STEP(4,13);await gao('四道全接住了？上一位是用臉接的。','o');st({mo:5});}else await gao(`接住 ${gb} 道。剩下的，用額頭蓋了收件章。`,'s');UI.close();
-  await new Promise(r=>{const p=UI.open(`<h2>四道令箭，砸在你桌上</h2><p>有些真的來自老闆，有些只是雞毛。先記住內容，再去查。</p><div class="cards">${ORD.map(o=>`<div class="ord"><img src="${ART.img('feather')}" alt=""><b>令箭 ${o.k}</b><p>${o.t}</p><small>${o.by}</small></div>`).join('')}</div><div class="row"><button class="big" id="x">收下，出去查</button></div>`);p.querySelector('#x').onclick=()=>{UI.shut();r();};});
+  if(v===2){await viv('他喔，就是夫人養的……（看了一眼手機）哎呀，這支怎麼在錄音。','o');await you('沒關係，我這支也是。','s');await viv(iv[2]===1?'……你面試說「看跟誰在一起」，原來是在講我呀？':iv[2]===2?'……你從面試就在防我了，對不對？':'……你面試的時候，不是說自己很單純嗎？','d');st({sa:5});}
+  UI.close();
   await nar('現在去打聽。你只夠跑 5 個地方。可以老實問，可以幫人換人情，也可以動點手腳。公司對手段沒有意見，只對收據有意見。');
 },
 /* 3 調查 */
@@ -212,6 +216,7 @@ async()=>{
     if(await SPOT[id]()===false){UI.close();continue;}await lend(id);UI.close();G.seen.push(id);G.ap--;ck();SAVE.put();
     await crackCheck();
     if(tm()>=652&&!OFF.A.yi?.s.visible){OFF.add('yi',4.5,5.4,'d');await nar('走廊傳來高跟鞋聲。整排同仁同時開始打字，有幾位連螢幕都沒開。策略長進公司了，現在也可以去問她。');UI.close();}
+    if(G.seen.length>=3&&G.ap>0){const e=await UI.ask(`離中午還有一點時間，還能跑 ${G.ap} 個地方。`,[['繼續打聽','證據越多，開會越好吵'],['夠了，回去驗令箭','剩下的用猜的']]);UI.close();if(e===1){G.ap=0;SAVE.put();}}
   }
   UI.goal('');OFF.mark([]);await nar('中午了。公司有一小時午休，全體自願放棄。放棄同意書，是大家自願加班印的。');UI.close();
 },
@@ -457,6 +462,7 @@ async()=>{
   // 薪資單：1200 起算，抹茶照扣（政策死了錢也不退）
   const PAY=[['日薪（試用期打八折後）',1200],[G.d.B===0?'抹茶福利，視同自願':'抹茶福利（政策已取消，款項不退）',-300],['午休一小時，自願放棄，仍算休息',-150],['識別證折舊，前手已使用十九天',-50],['旁聽負責人家務事，以親子講座計費',-480],['觀看若頤策略長學習沖水，教材使用費',-60]];
   if(G.d.sm!==undefined)PAY.push(G.d.sm?['微笑打卡合格，今日不算遲到',0]:['微笑不足，視同遲到',-100]);if(G.d.bw!==undefined)PAY.push(G.d.bw?['鞠躬檢定合格，證書工本費',-30]:['腰部未依規定彎曲，器材保養費',-90]);
+  const iv=G.d.iv||[];if(iv[0]!==undefined)PAY.push([['家裡有人等門，分心管理費',-40],['獨居，由公司代為關心',-30],['面試時反問人資，禮貌補修學分',-50]][iv[0]]);if(iv[1]!==undefined)PAY.push([['面試用水一杯，含墨',-25],['舌頭不合群，味覺矯正教材',-35],['高特助代喝面試用水，洗牙費',-90]][iv[1]]);
   const HN=G.fh+Object.keys(G.hp).length;if(HN)PAY.push([`擅自幫助同事 ${HN} 次，破壞競爭氣氛`,-40*HN]);if(G.dirt)PAY.push([`陷害同事 ${G.dirt} 次，主動融入企業文化獎金`,100*G.dirt]);
   if(G.d.N!==undefined)PAY.push([['自願承擔一切過失，預繳保證金',-80],['擅自閱讀公司文件，機密使用費',-20],['簽名無法辨識，筆跡鑑定費',-60]][G.d.N]);
   if(G.d.C!==undefined)PAY.push([['夫人剩咖啡半杯，含籽，特調價',-60],['倒掉夫人剩咖啡，毀損公司資產',-120],['夫人剩咖啡轉讓高特助，過戶手續費',-30]][G.d.C]);if(G.d.M!==undefined)PAY.push(['令堂匯款三千，由 Vivian 代收，與公司無關',0]);
