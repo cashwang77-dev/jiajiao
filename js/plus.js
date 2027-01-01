@@ -2,7 +2,7 @@
 /* ── 變臉：音樂驟停、鏡頭推近、顏色退掉。撐 n 句對白後自動恢復 ── */
 let COLD=0;
 const cold=(n=1)=>{COLD=n+1;SND.cut(2.2);SND.fx('cold');document.body.classList.add('cold');};
-const warm=()=>{if(!COLD)return;COLD=0;document.body.classList.remove('cold');};
+const warm=()=>{COLD=0;document.body.classList.remove('cold');};
 /* 錄影中的紅燈 */
 const rec=v=>{document.querySelector('#rec')?.remove();if(!v)return;const e=document.createElement('div');e.id='rec';e.innerHTML='<b>●</b> 錄影中';document.body.append(e);};
 /* ── 配樂：看場景標題和時鐘 ── */
