@@ -28,7 +28,7 @@
   } catch (e) { }
   function send(e) {
     if (off || sent[e]) return; sent[e] = 1;
-    var b = g + '|' + e + '|' + nw + '|' + src;
+    var b = g + '|' + e + '|' + nw + (/^a\d/.test(e) ? '' : '|' + src); // 走到第幾幕（a1～a4）不帶來源
     if (test) return test(b);
     try { fetch('https://game-stats.edo-machi-server.workers.dev/e', { method: 'POST', body: b, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(function () { }); } catch (x) { }
   }
@@ -46,7 +46,7 @@
     var en = !/^zh/i.test(document.documentElement.lang || 'zh'), d = document.createElement('div');
     d.id = 'gsNote';
     d.style.cssText = 'position:fixed;z-index:2147483000;left:0;right:0;margin:0 auto;top:calc(6px + env(safe-area-inset-top,0px));width:max-content;box-sizing:border-box;max-width:min(520px,calc(100vw - 24px));padding:5px 6px 5px 12px;border-radius:10px;background:rgba(18,18,24,.9);color:#e9e6df;font:12px/1.45 system-ui,"Microsoft JhengHei",sans-serif;letter-spacing:0;text-align:left;display:flex;gap:4px;align-items:center;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.4)';
-    var t = document.createElement('span'); t.textContent = en ? 'Anonymous counts only: starts, clears, play time, referring site. Never who you are.' : '匿名統計：只記開始、過關、停留時間與從哪個平台來的次數，不記是誰。';
+    var t = document.createElement('span'); t.textContent = en ? 'Anonymous counts only: starts, clears, play time, referring site. Never who you are.' : '匿名統計：只記開始、走到第幾幕、過關、停留時間與從哪個平台來的次數，不記是誰。';
     d.appendChild(t);
     function btn(s, f) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = s;

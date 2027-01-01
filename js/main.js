@@ -52,7 +52,8 @@ const ENDS={all:[
   n(ch){const a=this.get();return this.all[ch-1].filter(e=>a.includes(ch+e[0])).length;},
   sum(){return this.all.reduce((s,_,i)=>s+this.n(i+1),0);},
   mark(p){const n=p.querySelector('.endt h2').textContent,a=this.get(),nw=!a.includes(G.ch+n);if(nw){a.push(G.ch+n);try{localStorage.jj_end=JSON.stringify(a);}catch(e){}}
-    const b=document.createElement('p');b.className='got';b.textContent=`${nw?'新結局！':'這個看過了。'}本章已收集 ${this.n(G.ch)}／${this.all[G.ch-1].length}`;p.querySelector('.endt h2').after(b);}
+    const b=document.createElement('p');b.className='got';b.textContent=`${nw?'新結局！':'這個看過了。'}本章已收集 ${this.n(G.ch)}／${this.all[G.ch-1].length}`;p.querySelector('.endt h2').after(b);STEP(3,G.ch);SHARE.add(p);
+    if(window.PZ&&PZ.on()){const N=this.all[G.ch-1].map(e=>e[0]),i=N.indexOf(n);if(i>=0){const c=document.createElement('button');c.className='big b2 shr';c.textContent='看大家走到哪個結局';c.onclick=()=>PZ.end(G.ch,i,N,N.map((x,j)=>a.includes(G.ch+x)?j:-1));(p.querySelector('.shr')||b).after(c);}}}
 };
 function chapters(sv,go){
   const a=ENDS.get(),p=UI.open(`<div class="chh"><h2>章節與結局</h2><button class="big b2" id="x">關閉</button></div><p>每一章都能直接玩。照順序玩，後面的人會記得你做過的事。</p>${CHN.map(([k,n],i)=>`<section class="chp"><div><b>${k}　${n}</b><span>結局 ${ENDS.n(i+1)}／${ENDS.all[i].length}</span><button class="big" data-ch="${i+1}" aria-label="玩${k}">${i?'開始':'從頭玩'}</button></div><ul>${ENDS.all[i].map(e=>a.includes(i+1+e[0])?`<li class="on"><img src="${ART.face(e[1],e[2])}" alt="">${e[0]}</li>`:'<li>？？？</li>').join('')}</ul></section>`).join('')}`);
@@ -64,12 +65,13 @@ function chapters(sv,go){
 function title(){
   const t=$('#title'),sv=SAVE.get();t.hidden=false;UI.hud(false);UI.goal('');
   const on=sv&&(sv.ph||sv.ch>1);
-  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="say" aria-hidden="true"><b></b><span></span></div><div id="tt"><div><h1>幸福企業</h1><p>${on?`${CHN[sv.ch-1][0]}「${CHN[sv.ch-1][1]}」，你的位子還留著。`:'恭喜錄取。大家都很期待認識你。'}</p></div><div class="row"><div class="vw" role="group" aria-label="選擇畫面"><button data-v="3d" aria-pressed="${VIEW.now==='3d'}"${VIEW.can?'':' disabled'}>3D 版<small>${VIEW.can?(VIEW.fail?'剛才載入失敗，可再試':'立體辦公室'):'這台裝置不支援'}</small></button><button data-v="2d" aria-pressed="${VIEW.now==='2d'}">像素版<small>復古點陣</small></button></div><button class="big go" id="${on?'go2':'go'}">${on?'繼續上班':'第一天報到'}</button><button class="big ln2" id="bCh">章節與結局　${ENDS.sum()}／36</button><a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">免費玩到結局，全劇六章，每章約 15 分鐘，進度自動儲存。點畫面走路，點人物說話，也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
+  t.innerHTML=`<div id="plq">在這裡，都是一家人。</div><div id="say" aria-hidden="true"><b></b><span></span></div><div id="tt"><div><h1>幸福企業</h1><p>${on?`${CHN[sv.ch-1][0]}「${CHN[sv.ch-1][1]}」，你的位子還留著。`:'恭喜錄取。大家都很期待認識你。'}</p></div><div class="row"><div class="vw" role="group" aria-label="選擇畫面"><button data-v="3d" aria-pressed="${VIEW.now==='3d'}"${VIEW.can?'':' disabled'}>3D 版<small>${VIEW.can?(VIEW.fail?'剛才載入失敗，可再試':'立體辦公室'):'這台裝置不支援'}</small></button><button data-v="2d" aria-pressed="${VIEW.now==='2d'}">像素版<small>復古點陣</small></button></div><button class="big go" id="${on?'go2':'go'}">${on?'繼續上班':'第一天報到'}</button><button class="big ln2" id="bCh">章節與結局　${ENDS.sum()}／36</button>${window.PZ&&PZ.on()?'<button class="big ln2" id="bBox">匿名意見箱</button>':''}<a class="big b3" href="${KOFI}" target="_blank" rel="noopener">贊助製作</a></div><p class="foot">免費玩到結局，全劇六章，每章約 15 分鐘，進度自動儲存。點畫面走路，點人物說話，也可以用方向鍵或搖桿。人物與公司純屬虛構。</p></div>`;
   const D3=OFF.is3d,[c,draw]=D3?[null,poster3]:poster();if(D3)OFF.title(true);else t.prepend(c);draw();const rs=()=>{if(!t.hidden)draw();};addEventListener('resize',rs);
   let gone;const start=g=>{if(gone)return;gone=1;SND.init();const b=$('#go2')||$('#go');b.disabled=true;b.textContent='辦公室開門中……';OFF.readyP.then(()=>{removeEventListener('resize',rs);G=g;t.hidden=true;if(D3){OFF.title(false);if(g.ch===1&&!g.ph&&!g.name)return OFF.intro().then(run);}run();});}; // 場景還沒建好就開演會卡住，先等
   if($('#go'))$('#go').onclick=()=>start(fresh());if($('#go2'))$('#go2').onclick=()=>start({...fresh(),...sv});
   t.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{if(gone||b.dataset.v===VIEW.now)return;gone=1;t.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b));const g=$('#go2')||$('#go');g.disabled=true;g.textContent='換畫面中……';VIEW.set(b.dataset.v);}); // 進度兩版共用
   $('#bCh').onclick=()=>chapters(on?sv:null,n=>start([fresh,fresh2,fresh3,fresh4,fresh5,fresh6][n-1]()));
+  if($('#bBox'))$('#bBox').onclick=()=>PZ.box();
   // 合照上的人輪流說一句
   const say=$('#say');let i=0;const talk=()=>{if(!say.isConnected||t.hidden)return clearInterval(tm);const [id,x]=SAYS[i++%SAYS.length];say.children[0].textContent=CAST[id].name;say.children[1].textContent=x;say.classList.remove('in');void say.offsetWidth;say.classList.add('in');if(D3)OFF.tick(id,2.2);};
   const tm=setInterval(talk,3600);talk();
@@ -80,7 +82,7 @@ async function run(){
     while(G.ph<L.length){ // first／clear 只計第一章，和舊資料才能比較
       if(G.ch===1){if(G.ph>=6)st('first');if(G.ph===L.length-1){st('clear');CARRY.put();}}
       if(G.ch===2&&G.ph===L.length-1)CARRY2.put();if(G.ch===3&&G.ph===L.length-1)CARRY3.put();if(G.ch===4&&G.ph===L.length-1)CARRY4.put();if(G.ch===5&&G.ph===L.length-1)CARRY5.put();
-      SAVE.put();r=await L[G.ph]();await crackCheck();G.ph++;}
+      G.ch===1?STEP(1,G.ph):G.ph||STEP(2,G.ch);SAVE.put();r=await L[G.ph]();await crackCheck();G.ph++;}
     SAVE.del();if(r!=='next')break;G=[fresh2,fresh3,fresh4,fresh5,fresh6][G.ch-1]();UI.stats();}
-  title();}
+  SND.mood('lobby');MUS.lock='';MUS.base='lobby';title();}
 OFF.boot();title();
